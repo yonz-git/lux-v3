@@ -4,6 +4,7 @@ import { QuestionScreen } from "./QuestionScreen";
 import { QuestionPanel } from "./QuestionPanel";
 import panel from "./QuestionPanel.module.css";
 import { Chip } from "@/components/ui/Chip";
+import { RadioGroup } from "@/components/ui/RadioGroup";
 import { useInvestigation } from "@/lib/store/InvestigationProvider";
 import { toggleMulti } from "@/lib/store/answers";
 
@@ -20,9 +21,8 @@ export function SkinType() {
   return (
     <QuestionScreen id="skin-type">
       <QuestionPanel question="What's your skin type?">
-        <div
+        <RadioGroup
           className={panel.chips}
-          role="radiogroup"
           aria-label="What's your skin type?"
         >
           {SKIN_TYPES.map((o) => (
@@ -35,7 +35,7 @@ export function SkinType() {
               onToggle={() => setAnswer("skin-type", o)}
             />
           ))}
-        </div>
+        </RadioGroup>
       </QuestionPanel>
 
       <QuestionPanel question="Do any of these apply?">

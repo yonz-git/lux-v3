@@ -24,7 +24,7 @@ export function QuestionPanel({
     >
       <div className={styles.head}>
         <CoachBubble>
-          <span id={id} role="heading" aria-level={2} className="t-body2-body1">
+          <span id={id} role="heading" aria-level={2} className="t-body2">
             {question}
           </span>
         </CoachBubble>

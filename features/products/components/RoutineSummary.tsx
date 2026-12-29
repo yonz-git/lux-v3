@@ -21,7 +21,7 @@ export function RoutineSummary({ products }: { products: SavedProduct[] }) {
         <span className={`${styles.overline} t-overline`}>In your routine</span>
         <span
           id="routine-total"
-          className={`${styles.total} t-label`}
+          className={`${styles.total} t-body3`}
           data-align-exempt="centred on the x-height, not the caps (RoutineSummary.module.css)"
         >
           {total} product{total === 1 ? "" : "s"}

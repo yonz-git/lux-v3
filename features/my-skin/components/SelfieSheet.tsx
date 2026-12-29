@@ -33,7 +33,7 @@ export function SelfieSheet({
           <p
             key={answers.selfie}
             role="status"
-            className={`${styles.captured} reveal-quick t-label`}
+            className={`${styles.captured} reveal-quick t-body3`}
           >
             {/* the tick draws itself on — `.tick-draw` in globals.css — and
                 replays on a retake, since the key re-mounts the line */}

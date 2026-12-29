@@ -8,12 +8,12 @@
 
 .verdictOverline {
   margin: 0;
-  color: var(--color-text-on-data-muted);
+  color: var(--color-text-primary);
 }
 
 .verdictText {
   margin: 0;
-  color: var(--color-text-on-data);
+  color: var(--color-text-primary);
 }
 
 /* ---- the confirmation strip -------------------------------------------- */
@@ -27,7 +27,7 @@
 
 .confirmTitle {
   margin: 0;
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
 }
 
 .confirmRow {
@@ -63,9 +63,9 @@
   flex-direction: column;
   gap: var(--space-sm);
   margin-bottom: var(--space-2xl);
-  padding: var(--space-lg) 1.125rem;
+  padding: var(--space-lg) var(--space-xl);
 
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   background: var(--color-surface-frost-light);
   box-shadow: var(--shadow-frosted-row);
   -webkit-backdrop-filter: blur(var(--blur-card));
@@ -74,7 +74,7 @@
 
 .clearedTitle {
   margin: 0;
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
 }
 
 .plain {
@@ -105,7 +105,7 @@
 
 .nextBody {
   margin: 0;
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
 }
 
 .actions {
@@ -116,12 +116,12 @@
 }
 
 .secondary {
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
 }
 
 .fineprint {
   margin: 0;
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
 }
 
 .lone {
@@ -143,13 +143,15 @@
    AA this far down the gradient */
 .reminder {
   margin: 0 0 var(--space-2xl);
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
 }
 
 /* the link keeps a step of its own now that the prose has moved up to
    secondary; it is underlined either way, so the colour is not the only
    carrier */
 .reminderLink {
+  /* one box, so its touch area is one box */
+  display: inline-block;
   color: var(--color-text-primary);
 }
 

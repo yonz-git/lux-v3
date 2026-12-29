@@ -53,7 +53,7 @@
   justify-content: space-between;
   gap: var(--space-md);
   margin: 0 0 var(--space-md); /* 12 down to the first row */
-  padding: 0 var(--space-2xs);
+  padding: 0 var(--space-xs);
 }
 
 .groupName {
@@ -62,7 +62,7 @@
 
 .groupWindow {
   flex: none;
-  color: var(--color-text-muted);
+  color: var(--color-text-primary);
 }
 
 .addWrap {
@@ -78,7 +78,7 @@
 /* the filled state's readout, muted and left-aligned */
 .count {
   margin-top: var(--space-md); /* 12 */
-  color: var(--color-text-muted);
+  color: var(--color-text-primary);
 }
 
 /* the empty state's inline skip — Label in text/brand, centred.
@@ -88,7 +88,7 @@
   margin-top: calc(var(--space-lg) - var(--space-sm));
   width: 100%;
   padding: var(--space-sm) 0;
-  color: var(--color-text-brand);
+  color: var(--color-text-primary);
   border-radius: var(--radius-sm);
   transition: opacity var(--duration-fast) var(--ease-hover);
 }

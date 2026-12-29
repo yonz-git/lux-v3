@@ -3,6 +3,7 @@
 import { Fragment, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import styles from "./IngredientTerms.module.css";
 import { noteFor, splitInci, splitLeadIn } from "@/features/products/ingredients";
+import { normalCase } from "@/lib/ingredientList";
 import { DROP_EXIT_MS, useDialogPresence, useHeldWhileClosing } from "@/lib/useModalDialog";
 
 /**
@@ -14,7 +15,7 @@ export function IngredientTerms({ ingredients }: { ingredients: string }) {
     /* the key is the name's place in the list — a label can repeat a name, and
        the list never reorders. */
     () =>
-      splitInci(ingredients).map((raw, at) => {
+      splitInci(normalCase(ingredients)).map((raw, at) => {
         const { leadIn, name } = at === 0 ? splitLeadIn(raw) : { leadIn: "", name: raw };
         return { key: `${at}:${raw}`, leadIn, text: name, note: noteFor(name) };
       }),
@@ -250,7 +251,7 @@ export function IngredientTerms({ ingredients }: { ingredients: string }) {
           }}
           onPointerLeave={(e) => hoverOut(e.pointerType)}
         >
-          <span className={`${styles.name} t-label`}>{explained.text}</span>
+          <span className={`${styles.name} t-body3`}>{explained.text}</span>
           <span className={`${styles.role} t-label-sm`}>{explained.note.role}</span>
           <span className={`${styles.about} t-body3`}>{explained.note.about}</span>
         </span>

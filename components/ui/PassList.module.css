@@ -19,7 +19,7 @@
   display: flex;
   align-items: flex-start;
   gap: var(--space-md);
-  color: var(--color-text-muted);
+  color: var(--color-text-primary);
   transition:
     color var(--duration-base) var(--ease-standard),
     opacity var(--duration-base) var(--ease-standard);
@@ -32,7 +32,7 @@
 }
 
 .pass[data-state="done"] {
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
   opacity: 1;
 }
 

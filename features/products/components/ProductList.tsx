@@ -116,14 +116,14 @@ export function AddProductRow({
   return (
     <button type="button" className={styles.add} onClick={onClick}>
       <PlusIcon className={styles.plus} />
-      <span className="t-button">{label}</span>
+      <span className="t-body2">{label}</span>
     </button>
   );
 }
 
 /**
  * The "nothing here yet" box — a frosted panel with a single muted line.
- * radius/2xl rather than radius/lg, which is what `empty-state` (574:1391)
+ * radius/lg rather than radius/md, which is what `empty-state` (574:1391)
  * draws.
  */
 export function EmptyBox({

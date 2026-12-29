@@ -41,8 +41,7 @@ export function Chip({
       data-tone={tone === "teal" ? "teal" : undefined}
       data-muted={selected && muted ? "" : undefined}
       disabled={disabled}
-      /* still a `t-*` class at every size — rule 3 holds for all three */
-      className={`${styles.chip} ${size === "compact" ? "t-label-sm" : size === "small" ? "t-caption" : "t-chip"}`}
+      className={`${styles.chip} ${size === "default" ? "t-body2" : "t-label-sm"}`}
       onClick={onToggle}
     >
       {icon && (

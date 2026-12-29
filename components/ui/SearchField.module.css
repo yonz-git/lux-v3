@@ -68,13 +68,13 @@
 }
 
 .field:focus-within::after {
-  opacity: 0.3;
+  opacity: 1;
 }
 
 .icon {
   grid-column: 1;
   justify-self: start;
-  color: var(--color-text-muted);
+  color: var(--color-text-primary);
 }
 
 .input {
@@ -97,7 +97,7 @@
 }
 
 .input::placeholder {
-  color: var(--color-text-muted);
+  color: var(--color-text-primary);
 }
 
 /* the browser's own clear affordance would sit beside ours */

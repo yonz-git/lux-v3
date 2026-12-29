@@ -34,7 +34,7 @@ export function Button({
     size !== "lg" && styles[size],
     width === "full" && styles.full,
     width === "action" && styles.action,
-    size !== "lg" ? "t-button-md" : variant === "primary" ? "t-button-primary" : "t-button",
+    size === "lg" ? "t-body2" : "t-body3",
     className,
   ]
     .filter(Boolean)

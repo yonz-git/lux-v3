@@ -32,14 +32,14 @@ export function ProductAccordionCard({
     >
       <button
         type="button"
-        className={styles.header}
+        className={`${styles.header} tap-target`}
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((o) => !o)}
       >
         <ProductThumb product={product} size={compact && !open ? "sm" : "md"} />
         <span className={styles.copy}>
-          <span className={`${styles.name} t-label-h6`}>
+          <span className={`${styles.name} t-body3-body2`}>
             {fullName(product)}
           </span>
         </span>
@@ -56,7 +56,7 @@ export function ProductAccordionCard({
             <div className={styles.actions}>
               <button
                 type="button"
-                className={`${styles.remove} t-label tap-target`}
+                className={`${styles.remove} t-body3 tap-target`}
                 onClick={onRemove}
               >
                 Remove

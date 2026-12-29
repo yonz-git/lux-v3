@@ -16,12 +16,12 @@
 .chat {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3xl); /* 32 */
+  gap: var(--space-lg); /* 16 */
 }
 
-/* turn 3 grows in with `Collapse` — the 32 above is declared on it */
+/* turn 3 grows in with `Collapse` — the 16 above is declared on it */
 .chat > :global(.collapse) {
-  --collapse-gap: var(--space-3xl);
+  --collapse-gap: var(--space-lg);
 }
 
 .turn {
@@ -81,7 +81,7 @@
   aspect-ratio: 1 / 1;
   overflow: hidden;
   /* a photo, rounded as every photo in the app, not a chat bubble */
-  border-radius: var(--radius-lg); /* 16 */
+  border-radius: var(--radius-md);
   border: var(--border-width-hairline) solid var(--color-border-panel);
   box-shadow: var(--shadow-sm);
 }
@@ -115,7 +115,7 @@
 /* Sits above the chat as a standing note about the day, not part of the
    exchange, so it keeps a bubble's 12 rather than the chat's own 20. */
 .note {
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
   margin-bottom: var(--space-md); /* 12 */
 }
 

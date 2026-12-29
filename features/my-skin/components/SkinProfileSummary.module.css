@@ -18,7 +18,7 @@
   /* lux-v3: the panel's padding and radius (DataCard's), as the surface is
      the panel now (`canvas-card`, app/globals.css) */
   padding: var(--space-gutter); /* 24 */
-  border-radius: var(--radius-panel); /* 28 */
+  border-radius: var(--radius-lg);
 }
 
 /* the overline and its `Edit` / `Done` at the far end */
@@ -35,7 +35,7 @@
 /* `t-overline` at its own size, as every card overline in lux-v3 */
 .blockLabel {
   margin: 0;
-  color: var(--color-text-muted);
+  color: var(--color-text-primary);
 }
 
 /* THE FACE — step 1's own diagram, read back, beside its list */
@@ -64,7 +64,7 @@
   max-width: 392px;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  border-radius: var(--radius-lg); /* 16 */
+  border-radius: var(--radius-md);
   background: var(--color-surface-data-strong);
   /* the frame the drawing is positioned out of — see `.photoArt` */
   position: relative;
@@ -108,7 +108,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-lg); /* 16 */
-  margin-top: var(--space-4xl); /* 40 — the largest interval on the page */
+  margin-top: var(--space-5xl); /* 48 — the largest interval on the page */
 }
 
 .headline + .actions {
@@ -133,14 +133,14 @@
 .confirmTitle {
   width: 100%;
   text-align: center;
-  color: var(--color-text-on-data);
+  color: var(--color-text-primary);
 }
 
 .confirmBody {
   width: 100%;
   margin-top: calc(var(--space-sm) - var(--space-xl)); /* 8 under the title */
   text-align: center;
-  color: var(--color-text-on-data-secondary);
+  color: var(--color-text-primary);
 }
 
 /* DESKTOP */

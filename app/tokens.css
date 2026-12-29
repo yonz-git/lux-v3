@@ -1,44 +1,18 @@
 :root {
   /* ---- 01 Primitives — raw ramps, semantic tokens alias these -------------- */
-  --color-indigo-50: #eeecf5;
-  --color-indigo-100: #d9d5ea;
-  --color-indigo-200: #b4aad3;
-  --color-indigo-300: #8e80bc;
-  --color-indigo-400: #6e5fa1;
-  --color-indigo-500: #5b4f8c;
   --color-indigo-600: #4d4785;
-  --color-indigo-700: #3b305c;
-  --color-indigo-800: #2e2447;
-  --color-indigo-900: #1f1830;
-  --color-sage-50: #f1f6f5;
-  --color-sage-100: #e1ebe9;
-  --color-sage-200: #cddddb;
   --color-sage-300: #bdd1d2;
-  --color-sage-400: #a7c0c1;
-  --color-blue-50: #edf8fb;
-  --color-blue-100: #dce5ec;
-  --color-blue-200: #c5d2de;
-  --color-blue-300: #afc0d0;
   --color-neutral-0: #ffffff;
-  --color-neutral-50: #f7f8f9;
   --color-neutral-100: #eef6f7;
   --color-neutral-200: #e2e4e8;
   --color-neutral-300: #cbcdd4;
-  --color-neutral-400: #9a9aa5;
-  --color-neutral-500: #6e6e79;
-  --color-neutral-600: #4b4b57;
-  --color-neutral-700: #34333f;
   --color-neutral-800: #2e2a3f;
-  --color-neutral-900: #1c1b24;
   --color-green-100: #e6efe8;
   --color-green-500: #5f8a6e;
   --color-rose-100: #f4e7e6;
-  --color-rose-500: #c9918e;
   --color-red-100: #f5e7e6;
-  --color-red-500: #a86561;
   /* ---- 02 Color — semantic (Light) ---------------------------------------- */
   --color-bg-canvas: var(--color-sage-300);
-  --color-bg-surface: var(--color-neutral-0);
   --color-bg-surface-frost: var(--color-neutral-100);
   --color-bg-brand: #313560;
   --color-bg-brand-hover: #242750;
@@ -55,33 +29,16 @@
     var(--color-bg-routine);
   --color-bg-bubble-ai: #dbeded;
   --color-bg-bubble-user: #cadfdf;
-  /* the dark text, primary and muted alike, is one indigo ink — the light
-     cards' overlines too */
-  --color-text-ink: #25294a;
-  --color-text-primary: var(--color-text-ink);
-  --color-text-secondary: var(--color-text-ink); /* one text colour across the app */
-  --color-text-muted: var(--color-text-ink);
+  /* all dark text is one indigo ink, primary and muted alike, on purpose:
+     lighter tiers failed contrast (docs/decisions.md, SURFACE SYSTEM B) */
+  --color-text-primary: #25294a;
   --color-text-on-brand: var(--color-neutral-0);
-  --color-text-brand: var(--color-text-ink);
-  --color-text-disabled: #8b9698;
-  --color-text-success: var(--color-green-500);
-  --color-text-warning: #c24e47;
   --color-text-error: #82302b;
-  --color-text-on-data: var(--color-text-primary);
-  /* one text colour: secondary text on a coloured surface is the ink too */
-  --color-text-on-data-secondary: var(--color-text-ink);
-  --color-text-on-data-muted: var(--color-text-ink);
-  --color-icon-default: var(--color-text-ink);
-  --color-icon-secondary: var(--color-neutral-600);
-  --color-icon-muted: var(--color-neutral-400);
-  --color-icon-brand: var(--color-indigo-700);
-  --color-icon-on-brand: var(--color-neutral-0);
-  --color-icon-on-data: var(--color-text-primary);
+  --color-icon-default: var(--color-text-primary);
   --color-border-subtle: var(--color-neutral-200);
   --color-border-default: var(--color-neutral-300);
   --color-border-brand: var(--color-indigo-600);
   --color-border-focus: var(--color-indigo-600);
-  --color-border-error: #82302b;
   --color-border-glass: rgb(255 255 255 / 0.3);
   --color-border-highlight: rgba(255, 255, 255, 0.9);
   --color-border-button-secondary: var(--color-bg-brand);
@@ -107,35 +64,14 @@
   --color-effect-rim-highlight: rgba(255, 255, 255, 0.9);
   --color-state-hover-overlay: rgba(46, 42, 63, 0.08);
   --color-state-pressed-overlay: rgba(46, 42, 63, 0.14);
-  /* The disabled button surface. #eef6f7 at 51% (#eef6f782) — translucent, so
-     it sits softer on the canvas gradient than the opaque #eef6f7 did, and it
-     picks up whatever surface is behind it (visibly better on the sage tray).
-     Repointed from #c6cfd0, which nothing used. */
-  --color-state-disabled-bg: rgba(238, 246, 247, 0.51);
   --color-feedback-success: var(--color-green-500);
   --color-feedback-success-subtle: var(--color-green-100);
   --color-feedback-warning: #c24e47;
   --color-feedback-warning-subtle: var(--color-rose-100);
   --color-feedback-error: #82302b;
   --color-feedback-error-subtle: var(--color-red-100);
-  --color-feedback-info: var(--color-indigo-600);
-  --color-feedback-info-subtle: var(--color-indigo-50);
-  /* the mirrors of the two lines above — these are the ones `Button` reads */
-  --color-button-bg-default-start: #485780;
-  --color-button-bg-default-end: #313560;
-  --color-button-bg-hover-start: #a9c3ca;
-  --color-button-bg-hover-end: #556164;
-  --color-button-bg-pressed-start: #96b1b9;
-  --color-button-bg-pressed-end: #48524f;
-  --color-button-bg-disabled: #c6cfd0;
-  --color-button-label-default: #ffffff;
-  --color-button-label-disabled: #8b9698;
-  --color-button-border-focused: var(--color-indigo-600);
-  /* The Secondary button surface. */
-  --color-button-bg-secondary: rgba(255, 255, 255, 0.86);
-  /* The Secondary gradient, mirroring button/bg-default-start / -end for
-     Primary. Taken from Small Button / Secondary, which already used it, so
-     Secondary now reads the same at both sizes. Hover swaps the two ends. */
+  /* The secondary button's gradient, the same at both button sizes. Hover
+     swaps the two ends. */
   --color-button-bg-secondary-start: #deeff338;
   --color-button-bg-secondary-end: #b9c8cd82;
   --color-gradient-canvas-start: #e2edf1; /* Figma #dce7ea; #c6d0d3 on */
@@ -145,7 +81,6 @@
   --color-gradient-brand-start: #485780;
   --color-gradient-brand-end: #313560;
   /* ---- 03 Spacing --------------------------------------------------------- */
-  --space-2xs: 0.125rem; /* 2px */
   --space-xs: 0.25rem; /* 4px */
   --space-sm: 0.5rem; /* 8px */
   --space-md: 0.75rem; /* 12px */
@@ -153,60 +88,41 @@
   --space-xl: 1.25rem; /* 20px */
   --space-2xl: 1.5rem; /* 24px */
   --space-3xl: 2rem; /* 32px */
-  --space-4xl: 2.5rem; /* 40px */
   --space-5xl: 3rem; /* 48px */
-  --space-6xl: 4rem; /* 64px */
-  --space-7xl: 5rem; /* 80px */
-  --space-8xl: 6rem; /* 96px */
-  --space-9xl: 7.5rem; /* 120px */
+  /* roles: the gaps the layouts name, each on a step above */
+  --space-pill-gap: var(--space-xs); /* 4 — items in one cluster: pills, chips, tags, controls */
+  --space-gutter: var(--space-2xl); /* 24 — screen edge; a card's padding */
+  --space-panel: var(--space-3xl); /* 32 — a panel's top padding to its label */
   /* ---- 04 Radius ---------------------------------------------------------- */
-  --radius-none: 0px;
-  --radius-xs: 0.25rem; /* 4px */
-  --radius-sm: 0.5rem; /* 8px */
-  --radius-md: 0.75rem; /* 12px */
-  --radius-lg: 1rem; /* 16px */
-  --radius-xl: 1.25rem; /* 20px */
-  --radius-2xl: 1.5rem; /* 24px */
-  --radius-3xl: 2rem; /* 32px */
-  --radius-full: 999px;
-  /* chat bubbles: three corners at --radius-bubble, the sender-side corner at
-     --radius-bubble-tail. See Spec/Chat Bubble (47:12) on board 06 · Core. */
-  --radius-bubble: 1.875rem; /* 30px */
-  --radius-bubble-tail: 1px;
-  /* a chat bubble's top and bottom padding (14) */
-  --space-bubble-block: 0.875rem;
+  /* steps of 8; a box inside a box takes the step below its container's */
+  --radius-sm: 0.5rem; /* 8 — thumbnails, small inner parts */
+  --radius-md: 1rem; /* 16 — rows, cards inside a card */
+  --radius-lg: 1.5rem; /* 24 — cards */
+  --radius-xl: 2rem; /* 32 — sheets, large panels, chat bubbles */
+  --radius-full: 999px; /* buttons, chips, tags, fields */
   /* ---- 05 Layout ---------------------------------------------------------- */
   --bp-mobile: 440px;
   --bp-tablet: 1024px;
   --bp-desktop: 1440px;
-  --container-max: 1280px;
   --margin-mobile: 1.5rem; /* 24px */
-  --margin-tablet: 2.5rem; /* 40px */
   --margin-desktop: 5rem; /* 80px */
   /* a screen's side margins: the mobile margin, or the device's safe area
      where that is wider (an iPhone on its side) */
   --margin-screen-left: max(var(--margin-mobile), env(safe-area-inset-left));
   --margin-screen-right: max(var(--margin-mobile), env(safe-area-inset-right));
-  --columns-mobile: 4;
-  --columns-tablet: 8;
-  --columns-desktop: 12;
-  --gutter-mobile: 1rem; /* 16px */
-  --gutter-tablet: 1.5rem; /* 24px */
+  --sheet-float: 3vw; /* a phone modal's clearance from every screen edge */
   --gutter-desktop: 1.5rem; /* 24px */
   --width-card-focus: 40rem; /* 640px */
   --width-symptom-placer: 30rem; /* 480px */
   --width-symptom-chip: 4.5rem; /* 72px */
   --width-card-form: 57.5rem; /* 920px */
-  --width-card-detail: 65rem; /* 1040px */
   --width-content-max: 80rem; /* 1280px */
   /* ---- 06 Typography ------------------------------------------------------ */
   --font-family-sans: var(--font-figtree), "Figtree", system-ui, sans-serif;
-  /* headings only: the headline, page, screen and sheet titles (t-h4 and up) */
+  /* headings only: page and sheet titles (t-h3, t-h4) and card overlines */
   --font-family-display: var(--font-manrope), "Manrope", system-ui, sans-serif;
-  --font-family-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-weight-light: 300;
-  --font-weight-regular: 500; /* the body weight: 400 read too faint on the glass */
-  --font-weight-medium: 500;
+  --font-weight-medium: 500; /* body and labels: 400 read too faint on the glass */
   /* 600/700 exist as tokens but are NOT in the LUX type ramp — do not use them.
      If you see SemiBold or Bold rendering anywhere, that is drift. */
   --font-weight-semibold: 600;
@@ -214,42 +130,18 @@
   /* card overlines only (`t-overline`) */
   --font-weight-extrabold: 800;
   --font-size-3xs: 0.75rem; /* 12px */
-  --font-size-2xs: 0.8125rem; /* 13px */
   --font-size-xs: 0.875rem; /* 14px */
   --font-size-overline: 0.9rem; /* 14.4px, card overlines only */
   --font-size-sm: 1rem; /* 16px */
   --font-size-md: 1.125rem; /* 18px */
   --font-size-lg: 1.25rem; /* 20px */
-  --font-size-xl: 1.5rem; /* 24px */
-  --font-size-2xl: 2rem; /* 32px */
   --font-size-3xl: 2.5rem; /* 40px */
   --font-size-4xl: 3.5rem; /* 56px */
-  --font-size-5xl: 4rem; /* 64px */
-  --font-size-6xl: 5.25rem; /* 84px */
-  --line-height-3xs: 1rem; /* 16px */
-  --line-height-2xs: 1.125rem; /* 18px */
-  --line-height-xs: 1.375rem; /* 22px */
-  --line-height-sm: 1.625rem; /* 26px */
-  --line-height-md: 1.75rem; /* 28px */
-  --line-height-lg: 1.75rem; /* 28px */
-  --line-height-xl: 2rem; /* 32px */
-  --line-height-2xl: 2.5rem; /* 40px */
-  --line-height-3xl: 3rem; /* 48px */
-  --line-height-4xl: 3.75rem; /* 60px */
-  --line-height-5xl: 4.75rem; /* 76px */
-  --line-height-6xl: 6rem; /* 96px */
-  /* The type roles' sizes that sit between the steps above; `a-b` roles grow
-     from a at 375 to b at 1440. */
-  --font-size-headline: clamp(2.25rem, 2.0739rem + 0.7512vw, 2.75rem); /* 36 → 44 */
-  --font-size-h2: clamp(1.75rem, 1.662rem + 0.3756vw, 2rem); /* 28 → 32 */
+  /* The type roles' sizes that sit between the steps above; an `a-b` role
+     grows from a at 375 to b at 1440. */
   --font-size-h3: 1.375rem; /* 22 */
-  --font-size-h3-h2: clamp(1.375rem, 1.331rem + 0.1878vw, 1.5rem); /* 22 → 24 */
-  --font-size-body2-body1: clamp(1rem, 0.956rem + 0.1878vw, 1.125rem); /* 16 → 18 */
   --font-size-body3-body2: clamp(0.875rem, 0.831rem + 0.1878vw, 1rem); /* 14 → 16 */
   --font-size-bubble: 1rem; /* 16 on a phone, 19.2 from 1024 — every chat bubble's words */
-  --font-size-button: 0.9375rem; /* 15 */
-  /* the large primary's label: `--font-size-button` (15) at every width */
-  --font-size-button-primary: var(--font-size-button);
   /* the smallest any label may shrink to (HIG): FaceDiagram's labels scale
      with the diagram down to this */
   --font-size-floor: 0.6875rem; /* 11 */
@@ -261,22 +153,16 @@
      width */
   --line-height-bubble-hero: 1.625;
   --line-height-overline-tight: 0.5; /* the trend card's one-line title */
-  --tracking-tight: -0.0781rem; /* -1.25px */
-  --tracking-snug: -0.0625rem; /* -1px */
-  --tracking-normal: 0rem; /* 0px */
-  --tracking-wide: 0.0444rem; /* 0.71px */
-  --tracking-wider: 0.1044rem; /* 1.67px */
-  --tracking-widest: 0.875rem; /* 14px */
-  --tracking-headline: -0.005em;
-  --tracking-brand: 0.005em;
   --tracking-overline: 0.12em;
+  /* Optical lift for a title-case label: half the capital over the x-height,
+     added as bottom padding, raises a centred line by a quarter of it, to the
+     midpoint of the capital and lowercase bands. Resolves in the label's font. */
+  --optical-lift: calc((1cap - 1ex) / 2);
   /* ---- 07 Size ------------------------------------------------------------ */
   --size-icon-2xs: 0.75rem; /* 12px — the glyph in the 20 and 26 `IconButton` discs */
   --size-icon-xs: 1rem; /* 16px */
   --size-icon-sm: 1.25rem; /* 20px */
   --size-icon-md: 1.5rem; /* 24px */
-  --size-icon-lg: 2rem; /* 32px */
-  --size-icon-xl: 3rem; /* 48px */
   --size-touch-target: 2.75rem; /* 44px */
   --size-control-sm: 2.25rem; /* 36px */
   --size-control-md: 3rem; /* 48px */
@@ -289,22 +175,14 @@
   /* the large primary button: its height and widest, the same at every width */
   --size-button-primary: 3.6rem; /* 57.6px */
   --width-button-primary: 18rem; /* 288px at every width */
-  --space-button-sm-inline: 1.375rem; /* 22px */
-  --size-control-lg: 3.875rem; /* 62px */
   /* the bar is 56 circles in 6 of padding and a 1px edge: 70 tall. Every
      `.screen` reservation reads these two, so they move together. */
   --size-nav-height: 4.375rem; /* 70px */
   --size-nav-width-mobile: 23.75rem; /* 380px */
   --size-nav-width-desktop: 37.375rem; /* 598px */
   --size-progress-track: 4px;
-  --size-avatar: 2.5rem; /* 40px */
-  --size-logo-mobile: 3.875rem; /* 62px */
-  --size-logo-desktop: 5.125rem; /* 82px */
   --size-orb-coach: 2.5rem; /* 40px, beside a chat bubble (CoachBubble) */
-  --size-orb-sm: 3rem; /* 48px */
-  --size-orb-md: 5rem; /* 80px */
   --size-orb-lg: 8.0625rem; /* 129px */
-  --size-orb-xl: 8.75rem; /* 140px */
   --border-width-hairline: 1px;
   --border-width-thin: 1.5px;
   --border-width-thick: 2px;
@@ -315,34 +193,19 @@
   --blur-md: 10px;
   --blur-card: 28px;
   --blur-card-desktop: 32px;
-  --opacity-none: 0;
-  --opacity-glass: 0.17;
-  --opacity-surface-data: 0.44;
-  --opacity-surface-light: 0.55;
-  --opacity-surface-card: 0.55;
-  --opacity-nav: 0.55;
-  --opacity-strong: 0.72;
-  --opacity-rim: 0.9;
   --opacity-disabled: 0.4;
-  --opacity-hover-overlay: 0.08;
-  --opacity-pressed-overlay: 0.14;
-  --z-base: 0;
   --z-sticky: 100;
   --z-nav: 200;
   --z-overlay: 300;
   --z-sheet: 400;
   --z-toast: 500;
   /* ---- 09 Motion ---------------------------------------------------------- */
-  --duration-instant: 0ms;
   --duration-fast: 120ms;
   --duration-base: 300ms;
   --duration-slow: 320ms;
   --duration-slower: 480ms;
   --duration-hover: 400ms;
-  --duration-breath-phase: 4000ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --ease-decelerate: cubic-bezier(0, 0, 0, 1);
-  --ease-accelerate: cubic-bezier(0.3, 0, 1, 1);
   --ease-breathe: cubic-bezier(0.37, 0, 0.63, 1);
   /* ---- Composed recipes (Figma paint + effect styles) --------------------- */
   /* paint style gradient/canvas-mobile — Figma gradient handles run from
@@ -390,7 +253,6 @@
   --shadow-frosted-row: inset 2px 4px 9px rgba(0, 0, 0, 0.1);
   /* effect styles surface/sheet-mobile · surface/sheet-desktop — the modal tray
      shadows. */
-  --shadow-sheet-mobile: 0 -8px 32px rgba(0, 0, 0, 0.12);
   --shadow-sheet-desktop: 0 12px 40px -8px rgba(0, 0, 0, 0.18);
   /* the Bottom-Nav-Bar's own effects */
   --shadow-nav:
@@ -402,7 +264,6 @@
   --shadow-button: 0 4px 12px -2px rgba(46, 36, 71, 0.22),
     0 1px 2px rgba(46, 36, 71, 0.1);
   /* effect style focus/ring */
-  --shadow-focus-ring: 0 0 0 var(--border-width-focus) var(--color-border-focus);
 }
 
 :root {
@@ -411,14 +272,11 @@
      for the surface that rule does not cover. */
   --color-text-on-data-inverse: #ffffff;
   --color-surface-data-deep: #4f838fd9;
-  --color-surface-data-deep-hover: #588c98d9;
-  --color-bg-brand-soft: #7980af;
   /* `effect/shine` — the bright lilac every light effect in the build wears:
      the text shine's band and the specular rim's streaks. */
   --color-effect-shine: #b4aad3;
   --color-effect-specular: #a1b2d0;
   --color-bg-frost-light-muted: #dbeded;
-  --color-border-chip: #6b8b8d;
 }
 
 :root {
@@ -468,15 +326,6 @@
   --color-bg-answer-soft: color-mix(in srgb, var(--color-bg-answer) 16%, #dbeded57);
   --color-border-answer-soft: color-mix(in srgb, var(--color-bg-answer) 45%, transparent);
   --color-text-answer-soft: color-mix(in srgb, var(--color-bg-answer) 75%, var(--color-neutral-800));
-
-  /* a card's overline on the light panels, in the ink's indigo — the skin
-     profile, symptoms and location, and the progress gallery. The dark trend
-     card keeps its white overline. */
-  --color-text-overline-indigo: var(--color-text-ink);
-}
-
-:root {
-  --color-bg-field-action: #c0d5da;
 }
 
 :root {
@@ -557,12 +406,12 @@
      every width and height. A screen reserves this under its content and lets
      a spacer push the button down to it; taller content pushes past it. */
   --cta-bottom: calc(
-    var(--nav-inset-bottom) + var(--size-nav-height) + var(--space-9xl)
+    var(--nav-inset-bottom) + var(--size-nav-height) + 7.5rem
   );
   /* Welcome, the flow steps and `/analyses` rest their button lower: 64 above
      the nav, not 120 */
   --cta-bottom-flow: calc(
-    var(--nav-inset-bottom) + var(--size-nav-height) + var(--space-6xl)
+    var(--nav-inset-bottom) + var(--size-nav-height) + 4rem
   );
   /* moves the orb + bubble group of Welcome and `/analyses` off the centre of the
      space above the button: positive is down. Tuned at `/tweak/welcome`. */
@@ -570,8 +419,6 @@
 }
 
 :root {
-  --color-surface-nav-bar: var(--color-surface-frost-nav);
-  --color-bg-nav-bar: var(--color-bg-nav);
   --color-bg-photo-pill: #5c7178;
 }
 
@@ -617,46 +464,21 @@
     );
   /* ---- shadows ------------------------------------------------------------ */
   --shadow-pill-light: inset 0 1px 4px #ffffff61;
-  --shadow-inset-well: inset -33px -33px 46px rgb(255 255 255 / 0.64),
-    inset 28px 28px 54px rgb(13 39 80 / 0.16);
   --shadow-brand-pill: 0 8px 18px rgb(49 53 96 / 0.3), var(--shadow-pill-light);
   --shadow-float: 0 4px 14px rgb(46 42 63 / 0.1); /* the white ✕ circle  */
-  --shadow-lift: 0 10px 24px rgb(46 42 63 / 0.16); /* the image card      */
   --shadow-sheet: inset 0 1px 0 rgb(255 255 255 / 0.7);
   --shadow-glass: inset 0 1px 0 var(--color-rim-soft);
   --shadow-panel: inset 0 1px 0 var(--color-rim);
-  /* ---- radius ------------------------------------------------------------- */
-  --radius-sheet: 2.25rem; /* top corners of the sheet                   */
-  --radius-sheet-foot: 2.75rem; /* bottom corners — follows the phone's 46    */
-  --radius-panel: 1.75rem; /* the frost panel inside the sheet           */
-  --radius-media: 1.375rem; /* the image card                             */
-  /* ---- spacing ROLES — every gap lands on an existing step ---------- */
-  --space-group: var(--space-xs); /* 4 — between controls in one cluster   */
-  /* 4 — between pills in a row: chips, tags, place pills. */
-  --space-pill-gap: var(--space-xs);
-  --space-inset: var(--space-sm); /* 8 — sheet edge to the panel inside it */
-  --space-gutter: var(--space-2xl); /* 24 — screen edge; panel's side padding */
-  --space-panel: var(--space-3xl); /* 32 — panel's top padding to its label  */
-  --space-section: var(--space-5xl); /* 48 — headline block to the next block  */
-  --space-sheet-float: 3vw; /* a phone modal's clearance from every screen edge */
   /* ---- control sizes ------------------------------------------------------ */
   --size-round: 3.5rem; /* every round button: back, ✕, +, mic, send  */
   --size-chip: 2.75rem; /* 44px */
-  --space-chip-inline: 1.125rem; /* the 44 chip's side padding, off-scale      */
   --size-chip-sm: 2rem; /* 32px */
   --size-field: 3.5rem; /* text and search fields, the radio rows     */
-  --size-tab: 3.5rem; /* pill tabs (57 in the ref)                  */
-  --size-slider: 4rem; /* slide-to-start track                       */
-  --size-pill: 2.25rem; /* the small time pill (17.7 × 1.745 ≈ 31, raised to the control floor) */
   --size-tag: 1.75rem; /* 28 — read-only tags: a count badge, an age or total pill */
   --size-thumb-sm: 2.5rem; /* 40 — the small product well (ThumbStack) */
   --size-health-chart: 7.5rem; /* 120 — the line on Skin health's reading card */
   --size-chart-dot: 0.75rem; /* 12 — a chart's latest-reading dot */
   --size-chat-photo: 10rem; /* 160 — a photo sent in a chat, as the user's message */
-  /* Optical lift for a title-case label: half the capital over the x-height,
-     added as bottom padding, raises a centred line by a quarter of it, to the
-     midpoint of the capital and lowercase bands. Resolves in the label's font. */
-  --space-optical-lift: calc((1cap - 1ex) / 2);
 }
 
 :root {
@@ -699,19 +521,18 @@
   /* the current nav item: a faint indigo wash under the text's indigo ink,
      as the cards' overlines */
   --color-nav-item-active: #40456b12;
-  --color-nav-item-active-ink: var(--color-text-ink);
   --shadow-nav-bar: inset 0 1px 0 var(--color-rim-nav), 0 8px 24px rgb(46 42 63 / 0.06);
   --nav-inset-inline: var(--space-sm); /* "50% less side paddings": 16 -> 8 */
   /* a hero's text to its main button (Welcome, the empty states): 118 at the
      932 phone height, shrinking first on short screens; 100 from 1024 */
-  --space-hero-action: clamp(0px, 17vh - var(--space-4xl), 7.6875rem);
+  --hero-action: clamp(0px, 17vh - 2.5rem, 7.6875rem);
 }
 
 @media (min-width: 1024px) {
   :root {
     --font-size-bubble: 1.2rem; /* 19.2 */
     --nav-inset-bottom: max(var(--space-md), env(safe-area-inset-bottom)); /* 12, half the Welcome board's 24 */
-    --space-hero-action: 6.25rem; /* 100 */
+    --hero-action: 6.25rem; /* 100 */
   }
 }
 

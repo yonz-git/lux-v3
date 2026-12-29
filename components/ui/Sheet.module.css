@@ -22,7 +22,7 @@
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: calc(100% - var(--space-inset) - var(--space-inset));
+  width: calc(100% - var(--space-sm) - var(--space-sm));
   max-width: var(--width-card-focus); /* 640 */
 
   display: flex;
@@ -31,7 +31,7 @@
   gap: var(--space-xl);
   padding: var(--space-xl);
 
-  border-radius: var(--radius-sheet) var(--radius-sheet) var(--radius-sheet-foot) var(--radius-sheet-foot);
+  border-radius: var(--radius-xl);
   background: var(--surface-sheet);
   -webkit-backdrop-filter: blur(var(--blur-card)) saturate(1.4);
   backdrop-filter: blur(var(--blur-card)) saturate(1.4);
@@ -43,7 +43,7 @@
   /* the tray can grow past the screen (search results, a viewfinder, a
      confirm card), so it caps its height, clear of both screen edges, and
      scrolls inside */
-  max-height: calc(100dvh - var(--space-4xl) - var(--space-4xl));
+  max-height: calc(100dvh - var(--space-5xl) - var(--space-5xl));
   overflow-y: auto;
   overscroll-behavior: contain;
   /* an OS scrollbar cutting into the frosted surface reads like a bug, so
@@ -99,7 +99,7 @@
   .tray[data-dismiss="label"] {
     max-height: calc(
       100dvh - var(--size-nav-height) - var(--nav-inset-bottom) -
-        var(--space-2xl) - var(--space-4xl)
+        var(--space-2xl) - var(--space-5xl)
     );
     padding: var(--space-5xl);
   }

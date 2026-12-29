@@ -69,7 +69,7 @@ the product box are the box's own padding. */
   flex: 1;
   min-width: 0;
   margin: 0;
-  color: var(--color-text-on-data-muted); /* the other boxes' overline */
+  color: var(--color-text-primary); /* the other boxes' overline */
 }
 
 /* the grid and the blocks under it, 8 apart */
@@ -117,7 +117,7 @@ surfaces doing one job. */
   gap: var(--space-md);
   padding: var(--space-xl) var(--space-xl) var(--space-lg);
 
-  border-radius: var(--radius-2xl); /* 24 */
+  border-radius: var(--radius-lg);
   background: var(--color-panel-data);
   box-shadow: var(--shadow-frosted-row);
   -webkit-backdrop-filter: blur(12px);
@@ -140,7 +140,7 @@ surfaces doing one job. */
 }
 
 .pickerTitle {
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
 }
 
 .pickerList {
@@ -184,7 +184,7 @@ surfaces doing one job. */
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2xs);
+  gap: var(--space-xs);
 }
 
 .pickName {
@@ -201,7 +201,7 @@ surfaces doing one job. */
 }
 
 .pickerNote {
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
 }
 
 /* the question. */
@@ -221,7 +221,7 @@ surfaces doing one job. */
 }
 
 .askText {
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
 }
 
 /* the four duration radios — `OptionRow`'s own 12 gap, as the add tray sets it. */
@@ -250,7 +250,7 @@ surfaces doing one job. */
 
 .rerunNote {
   text-align: center;
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
 }
 
 .rerunButton {
@@ -278,7 +278,7 @@ surfaces doing one job. */
   align-items: center;
   gap: var(--space-xs); /* 4 */
   margin-top: var(--space-3xl); /* 32 */
-  color: var(--color-text-brand);
+  color: var(--color-text-primary);
   text-decoration: none;
   transition: opacity var(--duration-fast) var(--ease-hover);
 }
@@ -299,7 +299,7 @@ surfaces doing one job. */
 }
 
 .historyLink:hover .historyLabel {
-  text-decoration-color: var(--color-text-brand);
+  text-decoration-color: var(--color-text-primary);
 }
 
 @media (hover: none) {

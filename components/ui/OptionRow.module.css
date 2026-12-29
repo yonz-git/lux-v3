@@ -1,5 +1,5 @@
 /* Radio row 162:86 / Checkbox row 465:463 — 56 tall, padding 17/18/17/20,
-   radius/lg, surface/frost-light + the surface/frosted-row inner shadow.
+   radius/md, surface/frost-light + the surface/frosted-row inner shadow.
    A frosted row without that inner shadow reads flat.
 
    Selected adds a 1.5px button/border-focused stroke. The border is declared at
@@ -21,10 +21,10 @@
      and min-height defines the box — the row is centred, so it renders
      identically and stays exactly 56 with the border inside. */
   min-height: 56px;
-  padding: 0 1.125rem 0 1.25rem;
+  padding: 0 var(--space-xl);
   text-align: left;
 
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   border: var(--border-width-hairline) solid var(--color-border-glass);
   background: var(--color-glass);
 

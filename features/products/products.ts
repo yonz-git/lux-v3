@@ -314,13 +314,13 @@ const ML_PER_FL_OZ = 29.5735;
 /**
  * A product's size as the app SHOWS it: millilitres, the number and the unit
  * only — "16 oz tub" reads "473 ml", "1.35 fl oz" reads "40 ml", Open Beauty
- * Facts' "50ml" reads "50 ml".
+ * Facts' "50ml" reads "50 ml". A size sold by weight stays in grams.
  */
 export function sizeInMl(size: string | undefined): string | undefined {
   const text = size?.trim();
   if (!text) return undefined;
   const match = text.match(/(\d+(?:[.,]\d+)?)\s*(fl\.?\s*oz|oz|ml|cl|l)\b/i);
-  if (!match) return text;
+  if (!match) return text.match(/\d+(?:[.,]\d+)?\s*k?g\b/i)?.[0].replace(/\s*(k?g)$/i, " $1") ?? text;
   const amount = Number.parseFloat(match[1].replace(",", "."));
   const unit = match[2].toLowerCase().replace(/[\s.]/g, "");
   const ml =

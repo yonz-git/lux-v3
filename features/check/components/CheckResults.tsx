@@ -14,6 +14,7 @@ import { DataCard } from "@/components/ui/DataCard";
 import { EditToggle } from "@/components/ui/EditToggle";
 import { Button } from "@/components/ui/Button";
 import { OptionRow } from "@/components/ui/OptionRow";
+import { RadioGroup } from "@/components/ui/RadioGroup";
 import { SearchField } from "@/components/ui/SearchField";
 import { CameraIcon, ChevronRightIcon, PlusIcon } from "@/components/ui/icons";
 import { CloseButton } from "@/components/ui/CloseButton";
@@ -26,7 +27,6 @@ import {
   MAX_CHECK_PRODUCTS,
   MIN_CHECK_PRODUCTS,
   analyseCheck,
-  compatibleFirst,
   checkSummary,
   ingredientsOfConcern,
   primaryConcern,
@@ -103,9 +103,9 @@ export function CheckResults({
     pending !== null &&
     (pending.length !== products.length ||
       pending.some((p) => !products.some((x) => x.id === p.id)));
-  const shown = compatibleFirst(
-    edited ? results.filter((r) => list.some((p) => p.id === r.product.id)) : results
-  );
+  const shown = edited
+    ? results.filter((r) => list.some((p) => p.id === r.product.id))
+    : results;
   const added = list.filter((p) => !results.some((r) => r.product.id === p.id));
   const enough = list.length >= MIN_CHECK_PRODUCTS;
 
@@ -256,9 +256,8 @@ export function CheckResults({
                 {/* radios: exactly one, and the shape is the contract. The same
                     four options the add tray offers, in the same control — this
                     IS that question, asked somewhere else. */}
-                <div
+                <RadioGroup
                   className={styles.askOptions}
-                  role="radiogroup"
                   aria-labelledby={askId}
                 >
                   {DURATIONS.map((d) => (
@@ -270,7 +269,7 @@ export function CheckResults({
                       onSelect={() => setAskedDuration(d)}
                     />
                   ))}
-                </div>
+                </RadioGroup>
 
                 {/* the tray's own `SegmentedToggle`, as two actions, so the
                     two places the app asks "keep this or not" are one design.
@@ -405,7 +404,7 @@ function ProductPicker({
   return (
     <div className={`${styles.picker} reveal-quick`}>
       <div className={styles.pickerHead}>
-        <p className={`${styles.pickerTitle} t-label`}>Add a product</p>
+        <p className={`${styles.pickerTitle} t-body3`}>Add a product</p>
         <CloseButton label="Close product search" onClick={onCancel} />
       </div>
 

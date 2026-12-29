@@ -23,7 +23,7 @@ export function StartInvestigation() {
       contentTop={8}
       tightTop
     >
-      <h2 className={`${styles.question} t-h4-h3`}>
+      <h2 className={`${styles.question} t-h3`}>
         What is currently happening to your skin?
       </h2>
 

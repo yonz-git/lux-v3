@@ -124,7 +124,7 @@ button on `--cta-bottom` as on 00 Welcome — see `.heroArea` and `.actions`.
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs); /* 4 */
-  color: var(--color-text-brand);
+  color: var(--color-text-primary);
   text-decoration: none;
   transition: opacity var(--duration-fast) var(--ease-hover);
 }
@@ -145,7 +145,7 @@ button on `--cta-bottom` as on 00 Welcome — see `.heroArea` and `.actions`.
 }
 
 .link:hover .linkLabel {
-  text-decoration-color: var(--color-text-brand);
+  text-decoration-color: var(--color-text-primary);
 }
 
 @media (hover: none) {

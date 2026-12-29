@@ -50,7 +50,7 @@ export default function SegmentedToggle({
           type="button"
           role={actions ? undefined : "tab"}
           aria-selected={actions ? undefined : selectedIndex === i}
-          className={`${s.segment} ${selectedIndex === i ? s.selected : ""} t-button-md`}
+          className={`${s.segment} ${selectedIndex === i ? s.selected : ""} t-body3`}
           disabled={actions ? disabled?.[i] : undefined}
           onClick={() => onChange?.(i)}
         >

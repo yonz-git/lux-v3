@@ -21,7 +21,7 @@ type Props = {
 /**
  * Small Button — the glass pill at `--size-small-button` (44.8): the Storyboard's
  * time pill (`00:00`) and the chips' material, holding a worded action such as
- * `Save & exit` or `Update photo`. Label `t-button-sm` (14 Medium) in the
+ * `Save & exit` or `Update photo`. Label `t-body3` (14 Medium) in the
  * app's ink; a leading icon takes the brand indigo, the way every glyph
  * on glass does. The trailing arrow is part of the component; `arrow={false}`
  * hides it.
@@ -40,7 +40,7 @@ export function SmallButton({
   className,
   ...rest
 }: Props) {
-  const role = size === "sm" ? "t-label-sm" : "t-button-sm";
+  const role = size === "sm" ? "t-label-sm" : "t-body3";
   const content = (
     <>
       {icon && (

@@ -32,7 +32,7 @@
   align-items: center;
   gap: var(--space-md);
   padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-xl);
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-lg);
 
   /* the nav's glass, verbatim — same fill, same hand-dialled rim, same pair of
      shadows, same saturate() (see BottomNav.module.css for why each is what it

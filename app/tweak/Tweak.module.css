@@ -5,9 +5,9 @@
 
 .tool {
   --color-text-primary: #e6e7ee;
-  --color-text-secondary: #b3b5c3;
-  --color-text-muted: #9092a3;
-  --color-text-brand: #c3c8ff;
+  --tweak-text-secondary: #b3b5c3;
+  --tweak-text-muted: #9092a3;
+  --tweak-text-brand: #c3c8ff;
   --color-text-on-brand: #ffffff;
   --color-bg-brand: #5961a6;
   --color-bg-brand-hover: #6971b8;
@@ -104,7 +104,7 @@
 }
 
 .meta {
-  color: var(--color-text-muted);
+  color: var(--tweak-text-muted);
 }
 
 .code {
@@ -140,7 +140,7 @@
 .legend {
   padding: 0;
   margin-bottom: var(--space-xs);
-  color: var(--color-text-muted);
+  color: var(--tweak-text-muted);
 }
 
 .prop {
@@ -154,7 +154,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--color-text-secondary);
+  color: var(--tweak-text-secondary);
 }
 
 .prop[data-changed] .propName {
@@ -186,7 +186,7 @@
   display: flex;
   justify-content: space-between;
   gap: var(--space-sm);
-  color: var(--color-text-secondary);
+  color: var(--tweak-text-secondary);
 }
 
 .range {

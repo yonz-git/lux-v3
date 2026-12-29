@@ -3,7 +3,7 @@
    and the 16 gap. Everything here is contents. */
 
 .sectionLabel {
-  color: var(--color-text-on-data-muted);
+  color: var(--color-text-primary);
 }
 
 /* ---- card · investigation summary (548:1165) ----------------------------- */
@@ -21,18 +21,18 @@
 .stat {
   display: flex;
   flex-direction: column-reverse;
-  gap: var(--space-2xs); /* 2 */
+  gap: var(--space-xs); /* 4 */
   flex: 1;
   min-width: 0;
 }
 
 .statValue {
   margin: 0;
-  color: var(--color-text-on-data);
+  color: var(--color-text-primary);
 }
 
 .statLabel {
-  color: var(--color-text-on-data-muted);
+  color: var(--color-text-primary);
 }
 
 /* ---- card · ingredients of concern (549:1139) ---------------------------- */
@@ -49,12 +49,12 @@
 
 /* Each entry, and each numbered step below, is a tile on the card: the score
    cards' surface (CompatCard `.card`) — the 30% panel, its edge and top rim,
-   24 radius, 16 in. A list of separate findings reads as separate things in
+   16 radius, 16 in. A list of separate findings reads as separate things in
    boxes; a divider between loose paragraphs read as one long text. */
 .concernItem,
 .step {
   padding: var(--space-lg); /* 16 */
-  border-radius: var(--radius-2xl); /* 24 */
+  border-radius: var(--radius-md);
   background: var(--color-panel-data);
   box-shadow: var(--shadow-frosted-row);
 }
@@ -103,12 +103,12 @@
 /* sits 2 under the name, inside the 8 gap — the comp pairs them tighter than
    the rest of the entry */
 .foundIn {
-  margin-top: calc(var(--space-2xs) - var(--space-sm)); /* 2 - 8 */
-  color: var(--color-text-on-data-muted);
+  margin-top: calc(var(--space-xs) - var(--space-sm)); /* 4 - 8 */
+  color: var(--color-text-primary);
 }
 
 .concernText {
-  color: var(--color-text-on-data-secondary);
+  color: var(--color-text-primary);
 }
 
 /* ---- card · what to do next (549:1163) ----------------------------------- */
@@ -123,7 +123,7 @@
   width: 100%;
   padding: calc(var(--space-xl) - var(--emphasis-border));
   border: var(--emphasis-border) solid var(--band, transparent);
-  border-radius: var(--radius-2xl); /* 24, the tiles' */
+  border-radius: var(--radius-md);
   /* lux-v3: glass inside the panel, dark ink (the deep tier is gone) */
   background: var(--color-glass-strong);
   box-shadow: var(--shadow-glass);
@@ -220,11 +220,11 @@
 }
 
 .stepTitle {
-  color: var(--color-text-on-data);
+  color: var(--color-text-primary);
 }
 
 .stepText {
-  color: var(--color-text-on-data-secondary);
+  color: var(--color-text-primary);
 }
 
 /* the pair a conflict names, at 40 rather than the row thumb's 48: two of them
@@ -242,7 +242,7 @@
 }
 
 .plus {
-  color: var(--color-text-on-data-muted);
+  color: var(--color-text-primary);
 }
 
 .schedule {
@@ -253,7 +253,7 @@
 }
 
 .scheduleLabel {
-  color: var(--color-text-on-data-muted);
+  color: var(--color-text-primary);
 }
 
 .timeline {
@@ -282,24 +282,24 @@
 }
 
 .dot[data-current] {
-  background: var(--color-text-on-data);
-  border-color: var(--color-text-on-data);
+  background: var(--color-text-primary);
+  border-color: var(--color-text-primary);
 }
 
 .nodeText {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2xs); /* 2 */
+  gap: var(--space-xs); /* 4 */
   flex: 1;
   min-width: 0;
 }
 
 .week {
-  color: var(--color-text-on-data);
+  color: var(--color-text-primary);
 }
 
 .nodeNote {
-  color: var(--color-text-on-data-muted);
+  color: var(--color-text-primary);
 }
 
 .actions {

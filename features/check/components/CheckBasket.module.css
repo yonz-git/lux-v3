@@ -58,7 +58,7 @@
 
 .sheetTitle {
   width: 100%;
-  color: var(--color-text-on-data);
+  color: var(--color-text-primary);
   text-align: center;
 }
 
@@ -121,7 +121,7 @@
 
 .and {
   text-align: center;
-  color: var(--color-text-on-data-muted);
+  color: var(--color-text-primary);
 }
 
 .item {
@@ -129,7 +129,7 @@
   align-items: center;
   gap: var(--space-md); /* 12 */
   padding: 0.75rem var(--space-lg); /* 12 / 16 */
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   /* lux-v3: GLASS ON THE SHEET, DARK INK — the deep-sage tier with white
      ink (3.77:1, never AA) is gone; the row is the chips' material. */
   border: var(--border-width-hairline) solid var(--color-border-glass);
@@ -152,7 +152,7 @@
 .count {
   width: 100%;
   text-align: center;
-  color: var(--color-text-on-data-muted);
+  color: var(--color-text-primary);
 }
 
 .divider {
@@ -174,7 +174,7 @@
 .helper {
   width: 100%;
   text-align: center;
-  color: var(--color-text-on-data-muted);
+  color: var(--color-text-primary);
   /* cancels most of Sheet's 20 gap — the helper belongs to the button */
   margin-top: calc(var(--space-sm) - var(--space-xl));
 }

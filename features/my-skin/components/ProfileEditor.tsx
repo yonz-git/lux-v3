@@ -7,6 +7,7 @@ import { SKIN_TYPES, TENDENCIES, EXCLUSIVES } from "./SkinType";
 import { CONDITIONS } from "./KnownConditions";
 import { STATUS } from "./Timing";
 import { Chip } from "@/components/ui/Chip";
+import { RadioGroup } from "@/components/ui/RadioGroup";
 import { useInvestigation } from "@/lib/store/InvestigationProvider";
 import { toggleMulti } from "@/lib/store/answers";
 
@@ -24,8 +25,8 @@ export function ProfileEditor() {
   return (
     <div className={styles.editor}>
       <div className={styles.group}>
-        <p id={ids.skin} className={`${styles.label} t-label`}>Skin type</p>
-        <div className={styles.chips} role="radiogroup" aria-labelledby={ids.skin}>
+        <p id={ids.skin} className={`${styles.label} t-body3`}>Skin type</p>
+        <RadioGroup className={styles.chips} aria-labelledby={ids.skin}>
           {SKIN_TYPES.map((o) => (
             <Chip
               tone="teal"
@@ -36,11 +37,11 @@ export function ProfileEditor() {
               onToggle={() => setAnswer("skin-type", o)}
             />
           ))}
-        </div>
+        </RadioGroup>
       </div>
 
       <div className={styles.group}>
-        <p id={ids.tend} className={`${styles.label} t-label`}>Tendencies</p>
+        <p id={ids.tend} className={`${styles.label} t-body3`}>Tendencies</p>
         <div className={styles.chips} role="group" aria-labelledby={ids.tend}>
           {[...TENDENCIES, ...EXCLUSIVES].map((o) => (
             <Chip
@@ -57,7 +58,7 @@ export function ProfileEditor() {
       </div>
 
       <div className={styles.group}>
-        <p id={ids.cond} className={`${styles.label} t-label`}>Known conditions</p>
+        <p id={ids.cond} className={`${styles.label} t-body3`}>Known conditions</p>
         <div className={styles.chips} role="group" aria-labelledby={ids.cond}>
           {CONDITIONS.map((o) => (
             <Chip
@@ -86,8 +87,8 @@ export function ProfileEditor() {
       </div>
 
       <div className={styles.group}>
-        <p id={ids.state} className={`${styles.label} t-label`}>Symptoms state</p>
-        <div className={styles.chips} role="radiogroup" aria-labelledby={ids.state}>
+        <p id={ids.state} className={`${styles.label} t-body3`}>Symptoms state</p>
+        <RadioGroup className={styles.chips} aria-labelledby={ids.state}>
           {STATUS.map((o) => (
             <Chip
               tone="teal"
@@ -100,7 +101,7 @@ export function ProfileEditor() {
               }
             />
           ))}
-        </div>
+        </RadioGroup>
       </div>
     </div>
   );

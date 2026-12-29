@@ -29,7 +29,7 @@ export function SearchDropdown({
       data-state={leaving ? "leaving" : undefined}
       inert={leaving}
     >
-      {heading && <h2 className={`${styles.heading} t-label`}>{heading}</h2>}
+      {heading && <h2 className={`${styles.heading} t-body3`}>{heading}</h2>}
       <div className={styles.scroll}>{children}</div>
     </div>
   );

@@ -86,7 +86,7 @@
 .icon {
   display: inline-flex;
   flex: none;
-  color: var(--color-text-ink);
+  color: var(--color-text-primary);
   --icon-size: var(--size-icon-sm);
 }
 

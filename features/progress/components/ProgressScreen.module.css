@@ -35,7 +35,7 @@
 
 .faceLabel {
   /* `t-overline` at its own size, as on the trend card (lux-v3) */
-  color: var(--color-text-overline-indigo);
+  color: var(--color-text-primary);
 }
 
 /* the overline and its `Edit` / `Save` on one row — the recap's `.blockHead` */

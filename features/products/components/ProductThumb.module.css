@@ -1,4 +1,4 @@
-/* product-thumb — 48x48, radius/md, bg/surface-frost. It is OPAQUE, not
+/* product-thumb — 48x48, radius/sm, bg/surface-frost. It is OPAQUE, not
    frosted: it stands in for a photograph, and a translucent photo well would
    show the canvas gradient through the "image". */
 
@@ -10,19 +10,17 @@
   overflow: hidden;
   width: var(--size-control-md);
   height: var(--size-control-md);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   background: var(--color-bg-surface-frost);
   transition:
     width var(--duration-base) var(--ease-standard),
-    height var(--duration-base) var(--ease-standard),
-    border-radius var(--duration-base) var(--ease-standard);
+    height var(--duration-base) var(--ease-standard);
   box-shadow: var(--shadow-sm);
 }
 
 .thumb.sm {
   width: var(--size-control-sm); /* 36 */
   height: var(--size-control-sm);
-  border-radius: var(--radius-sm);
   /* the `shadow-sm` lift is `.thumb`'s own now, at both sizes. It started
      here: at 36 the opaque picture and the opaque compact card were one flat
      shape with a radius change in the middle of it, and a hairline rim would

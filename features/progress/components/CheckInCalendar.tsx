@@ -176,7 +176,7 @@ export function CheckInCalendar({
                     {isCheckedIn ? (
                       <Link
                         href={`/myskin/check-in/${iso}`}
-                        className={`${styles.day} t-label pressable`}
+                        className={`${styles.day} t-body3 pressable`}
                         data-checked-in
                         data-just-checked={justChecked || undefined}
                         data-today={isToday || undefined}
@@ -203,11 +203,11 @@ export function CheckInCalendar({
       <p className={styles.legend}>
         <span className={styles.legendItem}>
           <span className={styles.dot} data-checked-in />
-          <span className={`${styles.legendLabel} t-caption`}>Checked in</span>
+          <span className={`${styles.legendLabel} t-label-sm`}>Checked in</span>
         </span>
         <span className={styles.legendItem}>
           <span className={styles.dot} data-today />
-          <span className={`${styles.legendLabel} t-caption`}>Today</span>
+          <span className={`${styles.legendLabel} t-label-sm`}>Today</span>
         </span>
       </p>
     </DataCard>

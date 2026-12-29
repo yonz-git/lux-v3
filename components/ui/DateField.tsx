@@ -159,7 +159,7 @@ export function DateField({
           <div className={styles.header}>
             <button
               type="button"
-              className={styles.navBtn}
+              className={`${styles.navBtn} tap-target`}
               aria-label="Previous month"
               onClick={() => setView((v) => addMonths(v, -1))}
             >
@@ -170,7 +170,7 @@ export function DateField({
             </span>
             <button
               type="button"
-              className={styles.navBtn}
+              className={`${styles.navBtn} tap-target`}
               aria-label="Next month"
               onClick={() => setView((v) => addMonths(v, 1))}
             >
@@ -227,7 +227,7 @@ export function DateField({
           <div className={styles.actions}>
             <button
               type="button"
-              className={`${styles.action} t-label`}
+              className={`${styles.action} tap-target t-body3`}
               onClick={() => {
                 onChange(undefined);
                 setOpen(false);
@@ -238,7 +238,7 @@ export function DateField({
             </button>
             <button
               type="button"
-              className={`${styles.action} t-label`}
+              className={`${styles.action} tap-target t-body3`}
               onClick={() => pick(today)}
             >
               Today

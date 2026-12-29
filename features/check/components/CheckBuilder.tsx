@@ -274,7 +274,7 @@ export function CheckBuilder({ now }: { now: number }) {
             an empty box says less than the search field's placeholder does. */}
         {owned.length > 0 && (
           <>
-            <h2 className={`${styles.sectionLabel} t-label`}>Your products</h2>
+            <h2 className={`${styles.sectionLabel} t-body3`}>Your products</h2>
             <ul className={styles.list}>
               {owned.map((p) => (
                 <li key={p.id}>

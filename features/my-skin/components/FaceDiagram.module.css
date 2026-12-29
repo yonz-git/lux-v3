@@ -1,4 +1,4 @@
-/* Figma `face-diagram-card`: 392x300, frost-light + radius/2xl + the
+/* Figma `face-diagram-card`: 392x300, frost-light + radius/lg + the
    frosted-row inner shadow. The face outline is a 168x214
    ellipse at 112,40 stroked 1.25 in text/primary. */
 
@@ -24,7 +24,7 @@
       var(--border-width-hairline)
   );
 
-  border-radius: var(--radius-3xl);
+  border-radius: var(--radius-xl);
   overflow: hidden;
   /* the grain (`::after`) paints between this card's fill and its content */
   position: relative;
@@ -34,6 +34,11 @@
   box-shadow: var(--shadow-frosted-row);
   -webkit-backdrop-filter: blur(var(--blur-card));
   backdrop-filter: blur(var(--blur-card));
+}
+
+/* read-only, it sits inside a card */
+.card[data-nested] {
+  border-radius: var(--radius-md);
 }
 
 /* the grain — the nav bar's noise tile, at `z-index: -1` inside the card's own
@@ -233,7 +238,7 @@
   /* trimmed to the capitals, then lifted to the midpoint of the capital and
      lowercase bands, as the profile pills (SkinProfileTiles `.tileValue`) */
   text-box: trim-both cap alphabetic;
-  padding-bottom: var(--space-optical-lift);
+  padding-bottom: var(--optical-lift);
 }
 
 /* non-negotiable 11: the opaque chip it was */
@@ -389,6 +394,17 @@
     border-color: transparent;
     box-shadow: var(--region-glass-wash), var(--region-glass), var(--glass-lift);
   }
+}
+
+/* the touch area: 44, or on a small phone the distance to the next pill */
+.hit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  min-width: var(--size-touch-target);
+  height: min(var(--size-touch-target), 14cqw);
+  transform: translate(-50%, -50%);
 }
 
 .region::after {
@@ -620,7 +636,7 @@
   /* the face pills' height; the padding ceiling follows step 1's smaller
      location chip, 12 */
   min-height: var(--face-pill-h);
-  padding: 0 clamp(6px, 3cqw, var(--space-md)) var(--space-2xs); /* 12 ceiling, 2 */
+  padding: 0 clamp(6px, 3cqw, var(--space-md)) var(--space-xs); /* 12 ceiling, 2 */
   font-size: clamp(var(--font-size-floor), 3.4cqw, var(--font-size-xs));
   line-height: var(--line-height-text);
   border-radius: var(--radius-full);

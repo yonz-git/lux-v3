@@ -1,4 +1,4 @@
-/* product-card — Figma 577:1430 / 578:1482. radius/2xl, padding 20, gap 12,
+/* product-card — Figma 577:1430 / 578:1482. radius/lg, padding 20, gap 12,
    surface/frost-light + the frosted-row inner shadow. Identical at both
    breakpoints; only the column it sits in gets wider. */
 
@@ -9,7 +9,7 @@
   gap: var(--space-md);
   padding: var(--space-2xl);
 
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-lg);
   background: var(--color-surface-frost-light);
   box-shadow: var(--shadow-frosted-row);
   -webkit-backdrop-filter: blur(var(--blur-card));
@@ -30,7 +30,7 @@
   overflow: hidden;
   width: 100%;
   height: 140px;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   /* OPAQUE — it stands in for a photograph */
   background: var(--color-bg-surface-frost);
   box-shadow: var(--shadow-sm);

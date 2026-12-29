@@ -168,7 +168,7 @@ export function NextStepsCard({
                       <Fragment key={p.id}>
                         {/* the `+` between the pair, not before the first */}
                         {j > 0 && (
-                          <span className={`${styles.plus} t-label`} aria-hidden="true">
+                          <span className={`${styles.plus} t-body3`} aria-hidden="true">
                             +
                           </span>
                         )}

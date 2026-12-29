@@ -207,7 +207,7 @@ function Hypotheses({ analysis }: { analysis: AnalysisResult }) {
               className={styles.secondary}
             />
           </div>
-          <p className={`${styles.fineprint} t-caption`}>
+          <p className={`${styles.fineprint} t-label-sm`}>
             If anything here was prescribed, ask whoever prescribed it first.
           </p>
         </section>
@@ -259,7 +259,7 @@ function NoConclusion({ analysis }: { analysis: AnalysisResult }) {
             label="Or investigate one product at a time"
             meta={String(priority.length)}
           >
-            <p className={`${styles.fineprint} t-caption`}>
+            <p className={`${styles.fineprint} t-label-sm`}>
               Ranked by what you would learn from pausing each one, not by how
               risky they are.
             </p>
@@ -329,7 +329,7 @@ function Reminder() {
       No {missing.join(" or ")} in your list, if you use{" "}
       {missing.length === 1 ? "one" : "either"}, adding{" "}
       {missing.length === 1 ? "it" : "them"} may change this.{" "}
-      <Link href="/investigation/products" className={styles.reminderLink}>
+      <Link href="/investigation/products" className={`${styles.reminderLink} tap-target`}>
         Add a product
       </Link>
     </p>

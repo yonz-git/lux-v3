@@ -4,7 +4,7 @@ import type { CatalogProduct } from "@/features/products/products";
 
 /**
  * The square product thumbnail on every product row — Figma `product-thumb`,
- * 48x48 (`size/control-md`), radius/md, `bg/surface-frost` + 1px `border/subtle`.
+ * 48x48 (`size/control-md`), radius/sm, `bg/surface-frost` + 1px `border/subtle`.
  */
 export function ProductThumb({
   className,

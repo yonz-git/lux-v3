@@ -78,7 +78,7 @@ export function CheckHistory() {
               >
                 <span className={styles.copy}>
                   <span className={`${styles.date} t-h6`}>{date}</span>
-                  <span className={`${styles.count} t-caption`}>
+                  <span className={`${styles.count} t-label-sm`}>
                     {products.length}{" "}
                     {products.length === 1 ? "product" : "products"}
                   </span>

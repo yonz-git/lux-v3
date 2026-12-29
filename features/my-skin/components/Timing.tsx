@@ -5,6 +5,7 @@ import { QuestionScreen } from "./QuestionScreen";
 import { QuestionPanel } from "./QuestionPanel";
 import panel from "./QuestionPanel.module.css";
 import { Chip } from "@/components/ui/Chip";
+import { RadioGroup } from "@/components/ui/RadioGroup";
 import { DateField } from "@/components/ui/DateField";
 import { useInvestigation } from "@/lib/store/InvestigationProvider";
 
@@ -22,7 +23,7 @@ export function Timing() {
     <QuestionScreen id="timing">
       <QuestionPanel question="When did this start?" className={styles.panel}>
         <div className={styles.field}>
-          <label className={`${styles.label} t-label`} htmlFor="start-date">
+          <label className={`${styles.label} t-body3`} htmlFor="start-date">
             Approximate start date
           </label>
           <DateField
@@ -33,12 +34,11 @@ export function Timing() {
         </div>
 
         <div className={styles.field}>
-          <p className={`${styles.label} t-label`} id="status-label">
+          <p className={`${styles.label} t-body3`} id="status-label">
             Current status
           </p>
-          <div
+          <RadioGroup
             className={styles.status}
-            role="radiogroup"
             aria-labelledby="status-label"
           >
             {STATUS.map((o) => (
@@ -51,7 +51,7 @@ export function Timing() {
                 onToggle={() => set({ status: o })}
               />
             ))}
-          </div>
+          </RadioGroup>
         </div>
       </QuestionPanel>
     </QuestionScreen>

@@ -106,7 +106,7 @@
 .disclaimer {
   position: absolute;
   top: calc(100% + 0.8125rem); /* the actions' gap */
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
   text-align: center;
   max-width: 376px;
 }

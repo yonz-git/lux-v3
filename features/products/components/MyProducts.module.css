@@ -17,8 +17,8 @@
   flex-direction: column;
   gap: var(--space-sm);
 
-  /* the routine card's panel: its 28 radius and its edge */
-  border-radius: var(--radius-panel);
+  /* the routine card's panel: its radius and its edge */
+  border-radius: var(--radius-lg);
   background: var(--color-panel-data);
   box-shadow: var(--shadow-frosted-row);
   -webkit-backdrop-filter: blur(12px);
@@ -49,7 +49,7 @@
   /* no fill of its own — `.group` above is the surface. The radius stays so
      the focus outline, which follows `border-radius`, still traces the box's
      own corners when the row is the whole box. */
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-lg);
 }
 
 .copy {
@@ -76,7 +76,7 @@
   border: var(--border-width-hairline) solid var(--color-border-glass);
   background: var(--color-glass);
   box-shadow: var(--shadow-glass);
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
   white-space: nowrap;
 }
 
@@ -85,7 +85,7 @@
 .meter {
   display: inline-flex;
   align-items: flex-end;
-  gap: var(--space-2xs);
+  gap: var(--space-xs);
   height: 12px;
 }
 

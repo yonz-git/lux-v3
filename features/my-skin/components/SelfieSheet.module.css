@@ -1,11 +1,11 @@
 /* 03b — Selfie capture, as the tray overlay off step 1.
    Figma mobile 487:834 / desktop 490:1041.
-   viewfinder 392x400: surface/data + the frosted-data effect + radius/2xl —
+   viewfinder 392x400: surface/data + the frosted-data effect + radius/lg —
    it stands in for a camera feed. Guide oval 190x250, 2px effect/rim-highlight
    at 90%. */
 
 .question {
-  color: var(--color-text-on-data);
+  color: var(--color-text-primary);
   text-align: center;
 }
 
@@ -19,7 +19,7 @@
   aspect-ratio: 392 / 400;
   max-height: 400px;
 
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-lg);
   background: var(--color-surface-data);
   box-shadow: var(--shadow-frosted-row);
   -webkit-backdrop-filter: blur(var(--blur-card));
@@ -91,7 +91,7 @@
 }
 
 .helper {
-  color: var(--color-text-on-data-secondary);
+  color: var(--color-text-primary);
   text-align: center;
 }
 

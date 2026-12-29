@@ -11,7 +11,7 @@
      internals stay at the mobile type scale and only the page title, subtitle
      and AI bubble grow. */
   padding: var(--space-gutter); /* 24 */
-  border-radius: var(--radius-panel); /* 28 */
+  border-radius: var(--radius-lg);
 
   background: var(--color-panel-data);
   box-shadow: var(--shadow-frosted-row);
@@ -20,7 +20,7 @@
 
   /* the ink by default, so everything inside opts DOWN to on-data-secondary or
      on-data-muted rather than each value having to opt up */
-  color: var(--color-text-on-data);
+  color: var(--color-text-primary);
 }
 
 /* `tone="calendar"`: the check-in calendar's own fill. Before the media query

@@ -2,7 +2,7 @@
 
    PRIMARY  lux-v2's `gradient/brand` (#485780 -> #313560, left to right) + `shadow/brand-pill`
             (0 8 18 brand @30%, and a white rim inset along the top). White
-            label: 5.65:1 at the light end, 11.6:1 at the dark.
+            label: 7.1:1 at the light end, 11.6:1 at the dark.
    SECONDARY `glass` (white @25%) + 1px `border/glass` + the inset rim.
    TEXT     no material: the label alone in `text/brand`, at the same height
             so it keeps the tap target. No underline; pressed dims it.
@@ -120,7 +120,7 @@
 }
 
 .text {
-  color: var(--color-text-brand);
+  color: var(--color-text-primary);
   background: none;
   border-color: transparent;
   box-shadow: none;
@@ -169,7 +169,7 @@
   min-height: var(--button-height, var(--size-button-sm));
   /* 22 to the label on the indigo, the segment's own padding */
   --button-pad-x: calc(
-    var(--space-button-sm-inline) - var(--border-width-hairline)
+    var(--space-2xl) - var(--border-width-hairline)
   );
 }
 

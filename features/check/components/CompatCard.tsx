@@ -161,7 +161,7 @@ function CompatDetail({ analysis }: { analysis: CheckAnalysis }) {
 
       {riskyIngredients.length > 0 && (
         <>
-          <p className={`${styles.sectionLabel} t-label`}>Risky ingredients</p>
+          <p className={`${styles.sectionLabel} t-body3`}>Risky ingredients</p>
           <ul className={styles.tags}>
             {riskyIngredients.map((ingredient) => (
               <li key={ingredient} className={`${styles.tag} t-label-sm`}>
@@ -173,7 +173,7 @@ function CompatDetail({ analysis }: { analysis: CheckAnalysis }) {
       )}
 
       <div className={styles.recommendation}>
-        <p className={`${styles.recTitle} t-label`}>Recommendation</p>
+        <p className={`${styles.recTitle} t-body3`}>Recommendation</p>
         <p className={`${styles.recBody} t-body2`}>{recommendation}</p>
       </div>
     </div>

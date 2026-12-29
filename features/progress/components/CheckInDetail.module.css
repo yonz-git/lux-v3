@@ -42,11 +42,11 @@ col-2  616 fill    symptoms, severity, products */
 
 /* Overline is uppercased by the type class, so the JSX carries sentence case */
 .label {
-  color: var(--color-text-on-data-muted);
+  color: var(--color-text-primary);
 }
 
 .empty {
-  color: var(--color-text-on-data-secondary);
+  color: var(--color-text-primary);
 }
 
 /* ---- card · symptoms reported ------------------------------------------- */
@@ -64,7 +64,7 @@ col-2  616 fill    symptoms, severity, products */
   padding: 0.375rem var(--space-md); /* 6 / 12 */
   border-radius: var(--radius-full);
   background: var(--color-feedback-warning-subtle);
-  color: var(--color-feedback-warning);
+  color: var(--color-text-symptom-soft);
   white-space: nowrap;
 }
 
@@ -84,11 +84,11 @@ col-2  616 fill    symptoms, severity, products */
 }
 
 .severityWord {
-  color: var(--color-text-on-data);
+  color: var(--color-text-primary);
 }
 
 .severityScore {
-  color: var(--color-text-on-data-secondary);
+  color: var(--color-text-primary);
 }
 
 /* 8 tall, radius/full, the track in border/glass and the fill in bg/brand —
@@ -123,13 +123,13 @@ col-2  616 fill    symptoms, severity, products */
 }
 
 .note {
-  color: var(--color-text-on-data-secondary);
+  color: var(--color-text-primary);
 }
 
 .noteEdit {
   flex: none;
   padding: 0;
-  color: var(--color-text-on-data);
+  color: var(--color-text-primary);
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: opacity var(--duration-fast) var(--ease-hover);
@@ -161,7 +161,7 @@ col-2  616 fill    symptoms, severity, products */
 
 .noteHint {
   margin: 0;
-  color: var(--color-text-on-data-muted);
+  color: var(--color-text-primary);
 }
 
 /* ---- card · photos ------------------------------------------------------- */
@@ -183,7 +183,7 @@ col-2  616 fill    symptoms, severity, products */
   aspect-ratio: 1 / 1;
   max-width: 392px;
   overflow: hidden;
-  border-radius: var(--radius-lg); /* 16 */
+  border-radius: var(--radius-md);
   background: var(--color-surface-data-strong);
 }
 
@@ -225,7 +225,7 @@ col-2  616 fill    symptoms, severity, products */
 .productText {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2xs); /* 2 */
+  gap: var(--space-xs); /* 4 */
   flex: 1 1 auto;
   min-width: 0;
 }
@@ -235,17 +235,12 @@ col-2  616 fill    symptoms, severity, products */
   flex: none;
 }
 
-.product .productGroup[data-variant] {
-  background: color-mix(in srgb, #000e71 38%, transparent);
-  color: var(--color-text-on-brand);
-}
-
 .productName {
-  color: var(--color-text-on-data);
+  color: var(--color-text-primary);
 }
 
 .productMeta {
-  color: var(--color-text-on-data-muted);
+  color: var(--color-text-primary);
 }
 
 @media (min-width: 1024px) {

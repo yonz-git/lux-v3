@@ -7,7 +7,7 @@
   gap: var(--space-lg); /* 16 — DataCard's */
   width: 100%;
   padding: var(--space-gutter); /* 24 */
-  border-radius: var(--radius-panel); /* 28 */
+  border-radius: var(--radius-lg);
   color: var(--color-text-primary);
 }
 
@@ -22,7 +22,7 @@
 
 .overline {
   margin: 0;
-  color: var(--color-text-overline-indigo);
+  color: var(--color-text-primary);
 }
 
 /* two tiles a row at every width; `minmax(0, 1fr)` keeps a long answer from
@@ -52,7 +52,7 @@
 .tileLabel {
   flex-basis: 100%;
   margin-bottom: var(--space-xs); /* 4 + the gap's 4 = 8 to the pills */
-  color: var(--color-text-muted);
+  color: var(--color-text-primary);
 }
 
 .tileValue {
@@ -70,7 +70,7 @@
   /* a one-word answer wider than its tile (`Combination` at 320 under the
      1.4.12 spacing overrides) breaks inside the pill rather than spilling */
   overflow-wrap: anywhere;
-  padding: 0 var(--space-md) var(--space-2xs); /* 12, 2 */
+  padding: 0 var(--space-md) var(--space-xs); /* 12, 2 */
   border-radius: var(--radius-full);
   /* the soft answer pill: a teal tint on the pale glass, a teal hairline and
      teal ink — the symptom state below is the same pill in red */

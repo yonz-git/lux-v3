@@ -25,7 +25,7 @@
 }
 
 .label {
-  color: var(--color-text-muted);
+  color: var(--color-text-primary);
   transition: color var(--duration-fast) var(--ease-hover);
 }
 
@@ -35,7 +35,7 @@
 
 @media (hover: none) {
   .toggle:hover .label {
-    color: var(--color-text-muted);
+    color: var(--color-text-primary);
   }
 }
 
@@ -43,7 +43,7 @@
   flex: none;
   width: var(--size-icon-xs);
   height: var(--size-icon-xs);
-  color: var(--color-text-muted);
+  color: var(--color-text-primary);
   transition: transform var(--duration-base) var(--ease-standard);
 }
 
@@ -54,6 +54,6 @@
 /* An INCI list is one long comma-separated run, so it wraps as a paragraph */
 .list {
   margin: 0;
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
   overflow-wrap: anywhere;
 }

@@ -72,7 +72,7 @@ export function Welcome() {
             Create skin profile
           </Button>
           <p
-            className={returning ? `${styles.disclaimer} t-caption` : `${styles.disclaimer} t-caption welcome-rise`}
+            className={returning ? `${styles.disclaimer} t-label-sm` : `${styles.disclaimer} t-label-sm welcome-rise`}
             style={returning ? undefined : ({ "--rise-delay": "1850ms" } as React.CSSProperties)}
           >
             Lux does not provide medical diagnoses.

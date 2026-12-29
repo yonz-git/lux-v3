@@ -1,7 +1,7 @@
 /* Date field + calendar.
 
 The trigger mirrors Figma's `date-field` (03c Timing): 52 tall, padding 0/18,
-surface/frost-light + radius/lg + the frosted-row inner shadow, value in
+surface/frost-light + radius/md + the frosted-row inner shadow, value in
 Body 2, chevron-down on the right.
 
 The panel is NOT in the design system — there is no calendar component yet. */
@@ -33,7 +33,7 @@ The panel is NOT in the design system — there is no calendar component yet. */
 }
 
 .value[data-placeholder="true"] {
-  color: var(--color-text-muted);
+  color: var(--color-text-primary);
 }
 
 .chevron {
@@ -47,11 +47,14 @@ The panel is NOT in the design system — there is no calendar component yet. */
   position: absolute;
   z-index: var(--z-overlay);
   top: calc(100% + var(--space-sm));
-  left: 0;
-  width: min(320px, 100%);
+  /* 320 wide on a phone too, so a day is as easy to tap there: when the field
+     is narrower, the panel is centred on it and hangs over both ends */
+  --panel-width: min(20rem, calc(100vw - 2 * var(--space-gutter)));
+  left: min(0px, calc((100% - var(--panel-width)) / 2));
+  width: var(--panel-width);
   padding: var(--space-xl);
 
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-lg);
   /* the search dropdown's frost (`SearchDropdown`): #dbeded at 48% */
   background: var(--color-surface-frost-nav);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12), var(--shadow-lg);
@@ -99,7 +102,7 @@ The panel is NOT in the design system — there is no calendar component yet. */
 .grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: var(--space-2xs);
+  gap: var(--space-xs);
 }
 
 .weekday {
@@ -107,10 +110,11 @@ The panel is NOT in the design system — there is no calendar component yet. */
   align-items: center;
   justify-content: center;
   height: 28px;
-  color: var(--color-text-muted);
+  color: var(--color-text-primary);
 }
 
 .day {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -125,8 +129,16 @@ The panel is NOT in the design system — there is no calendar component yet. */
     border-color var(--duration-base) var(--ease-standard);
 }
 
+/* the touch area runs to the middle of the gap round it, so the days leave no
+   dead space between them */
+.day::after {
+  content: "";
+  position: absolute;
+  inset: calc((var(--space-xs) / 2 + var(--border-width-thin)) * -1);
+}
+
 .day[data-outside="true"] {
-  color: var(--color-text-muted);
+  color: var(--color-text-primary);
 }
 
 /* today is marked with a ring, so it still reads when another day is selected */
@@ -162,8 +174,8 @@ The panel is NOT in the design system — there is no calendar component yet. */
 }
 
 .action {
-  color: var(--color-text-brand);
-  padding: var(--space-2xs) 0;
+  color: var(--color-text-primary);
+  padding: var(--space-xs) 0;
   transition: opacity var(--duration-fast) var(--ease-hover);
 }
 

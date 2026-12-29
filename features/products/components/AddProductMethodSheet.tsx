@@ -10,6 +10,7 @@ import { ProductAccordionCard } from "./ProductAccordionCard";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { OptionRow } from "@/components/ui/OptionRow";
+import { RadioGroup } from "@/components/ui/RadioGroup";
 import SegmentedToggle from "./SegmentedToggle";
 import {
   SearchDropdown,
@@ -568,7 +569,7 @@ function ConfirmView({
       {stage === "verify" && draft && (
         <div className={styles.confirmBlock}>
           <p
-            className={`${styles.confirmLabel} t-body2-body1`}
+            className={`${styles.confirmLabel} t-body2`}
             id="add-product-confirm"
           >
             {isScan ? "Is this correct?" : "Is this the right product?"}
@@ -589,9 +590,8 @@ function ConfirmView({
             How long have you used this product?
           </p>
           {/* radios: exactly one, and the shape is the contract */}
-          <div
+          <RadioGroup
             className={styles.durationOptions}
-            role="radiogroup"
             aria-labelledby="add-product-duration"
           >
             {DURATIONS.map((d) => (
@@ -603,7 +603,7 @@ function ConfirmView({
                 onSelect={() => onPickDuration(d)}
               />
             ))}
-          </div>
+          </RadioGroup>
           {/* the tray's own action. Disabled until the question is
               answered, for the same reason Continue is on every step: there is
               no group to file the product under until it is. */}
@@ -643,7 +643,7 @@ function ConfirmView({
 
       {addedProducts.length > 0 && stage !== "verify" && (
         <div className={styles.confirmBlock}>
-          <p className={`${styles.listLabel} t-label`}>Added products</p>
+          <p className={`${styles.listLabel} t-body3`}>Added products</p>
           <ul className={styles.addedList}>
             {addedProducts.map((p) => (
               <li key={p.id}>

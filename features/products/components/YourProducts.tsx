@@ -111,7 +111,7 @@ export function YourProducts() {
           // optional here, and the header's escape hatch is `Save & exit`
           <button
             type="button"
-            className={`${styles.skip} t-label`}
+            className={`${styles.skip} t-body3`}
             onClick={() => router.push(done)}
           >
             None, skip to next

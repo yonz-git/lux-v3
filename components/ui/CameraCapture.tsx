@@ -34,7 +34,7 @@ export function CameraCapture({
       <div className={styles.viewfinder} data-captured={captured}>
         <span className={styles.guide} aria-hidden="true" />
         {captured && (
-          <p role="status" className={`${styles.captured} reveal-quick t-label`}>
+          <p role="status" className={`${styles.captured} reveal-quick t-body3`}>
             <SuccessCheckIcon className={`${styles.capturedIcon} tick-draw`} />
             Photo captured
           </p>

@@ -3,6 +3,7 @@
 import styles from "./ProductDetails.module.css";
 import { IngredientsDisclosure } from "./IngredientsDisclosure";
 import { formatAdded, sizeInMl, type CatalogProduct } from "@/features/products/products";
+import { ingredientsOf } from "@/lib/ingredientList";
 
 /**
  * What a product IS: added, brand, size, and its ingredient list behind a
@@ -13,6 +14,7 @@ export function ProductDetails({
 }: {
   product: CatalogProduct & { addedOn?: string };
 }) {
+  const ingredients = ingredientsOf(product);
   return (
     <div className={styles.details}>
       <dl className={styles.list}>
@@ -23,13 +25,11 @@ export function ProductDetails({
         {/* in ml — see `sizeInMl`. */}
         <Detail label="Size" value={sizeInMl(product.size) ?? "Not set"} />
         {/* no list to disclose — the row still says so, as `Size` does */}
-        {!product.ingredients && <Detail label="Ingredients" value="Not set" />}
+        {!ingredients && <Detail label="Ingredients" value="Not set" />}
       </dl>
 
       {/* the shared dropdown — `ProductCard` draws the same one */}
-      {product.ingredients && (
-        <IngredientsDisclosure ingredients={product.ingredients} />
-      )}
+      {ingredients && <IngredientsDisclosure ingredients={ingredients} />}
     </div>
   );
 }
@@ -40,7 +40,7 @@ function Detail({ label, value }: { label: string; value?: string }) {
   return (
     <div className={styles.detail}>
       <dt className={`${styles.detailLabel} t-body3`}>{label}</dt>
-      <dd className={`${styles.detailValue} t-label`}>{value}</dd>
+      <dd className={`${styles.detailValue} t-body3`}>{value}</dd>
     </div>
   );
 }

@@ -28,5 +28,5 @@
   display: inline-flex;
   font-size: var(--font-size-bubble);
   line-height: var(--line-height-text);
-  margin-top: calc(var(--space-bubble-block) + 0.5lh - var(--size-orb-coach) / 2); /* token-exempt: centres the orb on the first line, a font metric, not a scaled token */
+  margin-top: calc(var(--space-lg) + 0.5lh - var(--size-orb-coach) / 2); /* token-exempt: centres the orb on the first line, a font metric, not a scaled token */
 }

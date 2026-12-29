@@ -119,7 +119,7 @@ export function CheckBasketSheet({
           >
             <div className={styles.basketItem}>
               {i > 0 && (
-                <span className={`${styles.and} t-label`} aria-hidden="true">
+                <span className={`${styles.and} t-body3`} aria-hidden="true">
                   and
                 </span>
               )}
@@ -164,7 +164,7 @@ export function CheckBasketSheet({
       {/* the 1-product state's helper, and the only thing that explains a
           disabled CTA */}
       {!enough && (
-        <p id="check-helper" className={`${styles.helper} t-caption`}>
+        <p id="check-helper" className={`${styles.helper} t-label-sm`}>
           Select at least {MIN_CHECK_PRODUCTS} products
         </p>
       )}

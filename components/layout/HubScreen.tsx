@@ -12,7 +12,7 @@ import { IconButton } from "@/components/ui/IconButton";
  */
 export function HubScreen({
   title,
-  titleClassName = "t-h4-h3",
+  titleClassName = "t-h3",
   titleHidden,
   subtitle,
   backHref,

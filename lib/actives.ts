@@ -3,6 +3,7 @@
  * only place that knowledge lives.
  */
 import type { CatalogProduct } from "@/features/products/products";
+import { ingredientsOf } from "@/lib/ingredientList";
 
 export type ActiveId =
   | "retinol"
@@ -111,10 +112,11 @@ export function activesOf(product: CatalogProduct): ActiveId[] {
   /* `ingredients`, NOT `description` — the latter is cut to 240 for the confirm
      card, and an INCI list is ordered by concentration, so the cut takes the
      fragrance and the preservatives with it. */
-  return product.ingredients ? activesFromInci(product.ingredients) : [];
+  const list = ingredientsOf(product);
+  return list ? activesFromInci(list) : [];
 }
 
 /** Whether this product's ingredients are known well enough to reason FROM. */
 export function hasReadableIngredients(product: CatalogProduct): boolean {
-  return Boolean(PRODUCT_ACTIVES[product.id] ?? product.ingredients);
+  return Boolean(PRODUCT_ACTIVES[product.id] ?? ingredientsOf(product));
 }

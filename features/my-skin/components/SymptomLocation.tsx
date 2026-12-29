@@ -113,7 +113,7 @@ export function SymptomLocation({
                 }}
               >
                 <span className={styles.mark} aria-hidden="true" />
-                <span className={`${styles.name} t-label`}>{symptom}</span>
+                <span className={`${styles.name} t-body3`}>{symptom}</span>
                 <ul className={`${styles.places} t-label-sm`}>
                   {p.map((place) => (
                     <li key={place} className={styles.place}>
@@ -135,7 +135,7 @@ export function SymptomLocation({
                 <dt className={`${styles.metaLabel} t-body3`}>
                   {COPY.startedLabel}
                 </dt>
-                <dd className={`${styles.metaValue} t-label`}>{started}</dd>
+                <dd className={`${styles.metaValue} t-body3`}>{started}</dd>
               </div>
             )}
             {otherNote && (
@@ -143,7 +143,7 @@ export function SymptomLocation({
                 <dt className={`${styles.metaLabel} t-body3`}>
                   {COPY.locationOtherLabel}
                 </dt>
-                <dd className={`${styles.metaValue} t-label`}>{otherNote}</dd>
+                <dd className={`${styles.metaValue} t-body3`}>{otherNote}</dd>
               </div>
             )}
           </dl>

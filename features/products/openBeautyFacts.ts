@@ -1,3 +1,4 @@
+import { namesCosmetic } from "@/lib/ingredientList";
 import type { CatalogProduct } from "./products";
 
 /**
@@ -44,33 +45,44 @@ function displayName(name: string): string {
   );
 }
 
-function displaySize(quantity: string | undefined): string {
-  const size = quantity?.trim() ?? "";
-  return /\p{L}/u.test(size) ? size : "";
+/** An amount with its unit, the only thing that counts as a size. */
+const SIZE = /\d+(?:[.,]\d+)?\s*(?:fl\.?\s*oz|oz|ml|cl|l|kg|g)\b/i;
+
+/** The entry's size: its quantity field, else the amount written in its name
+ *  (`Hydrating Cleanser 236ml`). Empty when it states neither. */
+function displaySize(quantity: string | undefined, name: string): string {
+  const stated = quantity?.trim() ?? "";
+  if (SIZE.test(stated)) return stated;
+  return name.match(SIZE)?.[0] ?? "";
 }
 
 /** A real INCI list names several ingredients; a placeholder ("Hdhdh",
- *  "water") does not. */
+ *  "water") does not, and neither does a food someone filed here: a list has
+ *  to name something only a cosmetic contains. */
 const MIN_INGREDIENTS = 3;
 
 function isIngredientList(text: string): boolean {
-  return text.split(/[,;•]/).filter((part) => /\p{L}{2}/u.test(part)).length >= MIN_INGREDIENTS;
+  const names = text.split(/[,;•]/).filter((part) => /\p{L}{2}/u.test(part));
+  return names.length >= MIN_INGREDIENTS && namesCosmetic(text);
 }
 
-/** Skips an entry the community hasn't finished: no barcode, name, brand or
- *  ingredient list. The checker reads the ingredients, so a product without
- *  them has nothing to offer, and an unbranded one can't be told apart. */
+/** Skips an entry the community hasn't finished: no barcode, name, brand,
+ *  size or ingredient list. The checker reads the ingredients, so a product
+ *  without them has nothing to offer; an unbranded one can't be told apart;
+ *  and a card always states its size. */
 function toCatalogProduct(raw: OBFProduct): CatalogProduct | null {
   const name = raw.product_name?.trim();
   const brand = raw.brands?.split(",")[0]?.trim();
   const ingredients = (raw.ingredients_text_en || raw.ingredients_text || "").trim();
   if (!raw.code || !name || !brand || !isIngredientList(ingredients)) return null;
+  const size = displaySize(raw.quantity, name);
+  if (!size) return null;
 
   return {
     id: raw.code,
     name: displayName(name),
     brand,
-    size: displaySize(raw.quantity),
+    size,
     description: truncate(ingredients),
     /* the UNCUT list — see `CatalogProduct.ingredients` on why the checker
        cannot read the truncated one */
@@ -95,8 +107,8 @@ export async function searchOpenBeautyFacts(
   url.searchParams.set("search_simple", "1");
   url.searchParams.set("action", "process");
   url.searchParams.set("json", "1");
-  /* asks for more than it shows: many entries have no brand or ingredients
-     and are dropped (see `toCatalogProduct`) */
+  /* asks for more than it shows: many entries have no brand, size or
+     ingredients and are dropped (see `toCatalogProduct`) */
   url.searchParams.set("page_size", String(Math.max(pageSize * FETCH_FACTOR, MIN_FETCH)));
   url.searchParams.set("fields", FIELDS);
 
@@ -112,17 +124,11 @@ export async function searchOpenBeautyFacts(
   ).slice(0, pageSize);
 }
 
+/** One row per brand, name and size: the same product filed twice. */
 function dedupe(products: CatalogProduct[]): CatalogProduct[] {
-  const nameKey = (p: CatalogProduct) => `${p.brand} ${p.name}`.toLowerCase();
-  const sizedGroups = new Set(products.filter((p) => p.size).map(nameKey));
   const taken = new Set<string>();
-
   return products.filter((p) => {
-    /* no size, in a group where another row states one: the same product with
-       a field left blank */
-    if (!p.size && sizedGroups.has(nameKey(p))) return false;
-
-    const key = p.size ? `${nameKey(p)}|${p.size.toLowerCase()}` : nameKey(p);
+    const key = `${p.brand} ${p.name}|${p.size.replace(/\s/g, "")}`.toLowerCase();
     if (taken.has(key)) return false;
     taken.add(key);
     return true;

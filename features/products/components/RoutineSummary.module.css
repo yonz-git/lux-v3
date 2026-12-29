@@ -14,22 +14,8 @@
 /* `.card.card` (0,2,0) outranks DataCard's panel fill and its
    reduced-transparency rule whatever order the modules load in. */
 .card.card {
-  position: relative;
-  isolation: isolate;
-  background: none;
-  color: #fff;
-}
-
-/* the deep teal at 80%, on its own layer so the text keeps full strength */
-.card.card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
   background: var(--gradient-routine);
-  opacity: 0.8;
-  pointer-events: none;
+  color: #fff;
 }
 
 /* the overline left, the total's pill right, centred on one line */

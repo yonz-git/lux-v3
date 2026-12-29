@@ -7,7 +7,7 @@ LUX: AI-guided skincare investigation web app. This repo is `lux-v3`, the redesi
 ## Source of truth
 
 - Design system lives in code: `app/tokens.css` (every value, declared once), `app/globals.css` (every rule), `components/ui/`, `components/layout/`.
-- `/styleguide` renders it live.
+- `/styleguide` presents it live: principles, named colours, component guidance, accessibility, decisions. Its words are in `app/styleguide/content.ts`; change a rule here, change it there.
 - Figma is retired. Don't reference it.
 - New visual decision = token or component change. Never a one-off value on a screen.
 - Visual refs: `~/Claude/vidgen/index.html`, `~/Claude/vidgen-studio/index.html`. Inventory: `docs/component-inventory.md`.
@@ -115,13 +115,16 @@ lib/                 date.ts, pageTitles.ts, actives.ts
 
 - Sizes are rem (16px = 1rem). Borders, hairlines, shadows, blur, breakpoints stay px.
 - Write new values as a token or rem, never px (except the kinds above).
+- Spacing: eight steps (`--space-xs` 4 … `--space-5xl` 48) and three roles (`--space-pill-gap` 4, `--space-gutter` 24, `--space-panel` 32). Every padding, margin and gap is one of them.
+- Radius: `--radius-sm` 8 (thumbnails), `--radius-md` 16 (rows, cards inside a card), `--radius-lg` 24 (cards), `--radius-xl` 32 (sheets, chat panel, bubbles), `--radius-full` (controls). A box inside a box takes a smaller step.
 - Line heights: two tokens only. `--line-height-heading` (1.2) for headings, titles, figures, item names (`t-h6`) and card overlines (`t-overline`); `--line-height-text` (1.4) for text, labels, controls, never a heading. Set by the role, never in a module.
-- Fonts: headings (`t-h4` and up, Medium) and card overlines (`t-overline`) Manrope via `--font-family-display`; everything else Figtree. Values: `tokens.css`, `docs/design.md`.
+- Twelve type roles, one per distinct look: `t-h3` `t-h4` `t-h5` `t-h6` `t-body2` `t-body3` `t-body3-body2` `t-label-sm` `t-overline` `t-metric1/2/3`. A role is a look, not a job; don't add one that renders like an existing one.
+- Fonts: headings (`t-h3`, `t-h4`, Medium) and card overlines (`t-overline`) Manrope via `--font-family-display`; everything else Figtree. Values: `tokens.css`, `docs/design.md`.
 - Every text uses a `t-*` class. No ad-hoc `font-size`.
-- `t-a-b` = a on mobile, b on desktop. Fluid: headline, `t-h2`, `t-h3-h2`, `t-body2-body1`, `t-body3-body2`. Stepped: `t-label-h6`.
-- Every page `<h1>` is `t-h4-h3`.
-- One job, one role (table in `docs/design.md` § Typography): item names `t-h6`, meta under them `t-label-sm`, reading text `t-body2`, sheet titles `t-h4`, card section labels `t-overline`. Never resize a role at a breakpoint in a module; a size that changes is a `t-a-b` role.
-- Headings `text-wrap: balance`, prose `pretty`, controls neither. No `text-wrap` in modules.
+- `t-a-b` = a on mobile, b on desktop, fluid between 375 and 1440. One today: `t-body3-body2`.
+- Every page `<h1>` is `t-h3`.
+- Which role for which job: table in `docs/design.md` § Typography. Item names `t-h6`, meta under them `t-label-sm`, reading text and chips `t-body2`, form labels and small buttons `t-body3`, sheet titles `t-h4`, card section labels `t-overline`. Never resize a role at a breakpoint in a module; a size that changes is a `t-a-b` role.
+- Headings `text-wrap: balance`, text roles `pretty` (a control's one-line label shares them). No `text-wrap` in modules.
 - Bind semantic colour tokens. Never primitives (`--color-indigo-*` …).
 - Digits that stack: `tabular-nums`, by role.
 - Never carry meaning by colour alone. Green text = `text/success-ink`.
@@ -131,12 +134,13 @@ lib/                 date.ts, pageTitles.ts, actives.ts
 | Component | Props |
 | --- | --- |
 | `Button` | `variant?: "primary" \| "secondary" \| "text"`, `size?: "lg" \| "md" \| "sm"` (56/48/42), `width?: "hug" \| "full" \| "action"`, `href?`, `icon?` |
-| | large primary: `--size-button-primary` tall, a main action at most `--width-button-primary` wide (57.6 tall, 288 wide, label 15 `t-button-primary`, at every width) |
+| | large primary: `--size-button-primary` tall, a main action at most `--width-button-primary` wide (57.6 tall, 288 wide, label 16 `t-body2`, at every width) |
 | `IconButton` | `label`, `variant?: "glass" \| "ring" \| "primary" \| "outline" \| "soft"`, `size?: "lg" \| "md" \| "sm" \| "xs"` (56/32/26/20), `href?`, `ref?` |
 | `SmallButton` | `label`, `arrow?`, `href?`, `className?` |
 | `EditToggle` | Edit/Save toggle |
-| `Chip` | `label`, `selected`, `control?: "checkbox" \| "radio"`, `onToggle` |
+| `Chip` | `label`, `selected`, `control?: "checkbox" \| "radio"`, `size?: "default" \| "compact" \| "small"` (44/36/32, 44 to touch), `tone?: "brand" \| "teal"` (teal = an answer; brand = step 1's symptom picker), `muted?`, `disabled?`, `icon?`, `onToggle` |
 | `OptionRow` | `control: "radio" \| "checkbox"`, `label`, `selected`, `onSelect` |
+| `RadioGroup` | `aria-label` or `aria-labelledby`, `className?`, `children` — wraps every set of radio `Chip`s or `OptionRow`s; Tab enters it once, arrow keys move and pick. Never write `role="radiogroup"` by hand |
 | `Tag` | `children`, `variant?: "neutral" \| "brand" \| "answer" \| "symptom"` (the last two: soft teal / red pills, medium) |
 | `TextField` | input attrs + `ref?` |
 | `DateField` | `value?`, `onChange`, `id?`, `placeholder?` |
@@ -144,7 +148,7 @@ lib/                 date.ts, pageTitles.ts, actives.ts
 | `SearchDropdown` | `placement: "float" \| "flow"`, `leaving?`, `heading?`; children `SearchDropdownList` > `SearchDropdownRow` (`leading`, `title`, `meta?`, `trailing?`, `onSelect?`) or `SearchDropdownNote` |
 | `ChatBubble` | `from: "ai" \| "user"`, `align?`, `full?`, `size?: "default" \| "compact" \| "hero"` (hero = the orb's line on Welcome and `/analyses`, and the check-in's turns) |
 | `CoachBubble` | `children`, `className?`, `bubbleClassName?` — orb beside an AI bubble, orb centred on the first line |
-| `Sheet` | `open`, `onClose`, `title`, `children` |
+| `Sheet` | `open`, `onClose`, `title`, `children`, `dismiss?: "label" \| "corner"`, `dismissLabel?`, `contentKey?` (eases the height when it changes) |
 | `Collapse` | `open`, `as?`, `appear?` |
 | `DataCard` | `as?`, `tone?: "default" \| "calendar"` (calendar = `--gradient-calendar-card`, the face diagram's teal), `className?` |
 | `CameraCapture` | `captured`, `title?`, `helper`, `onCapture`, `aside?` |
@@ -157,14 +161,14 @@ lib/                 date.ts, pageTitles.ts, actives.ts
 ## Rules
 
 - Buttons: hover reverses the gradient; disabled = opacity 0.4. `@property` initial values must match the tokens.
-- Bottom nav: fixed, same on every screen, 4 items. Offset is `--nav-inset-bottom`, never a literal. It includes the home indicator's safe area.
+- Bottom nav: fixed, same on every screen, 3 items. Offset is `--nav-inset-bottom`, never a literal. It includes the home indicator's safe area.
 - Safe area: `viewport-fit=cover`. Screen sides use `--margin-screen-left/right`, the top adds `env(safe-area-inset-top)`. A new full-screen surface does the same. `surface/frost-nav`, opaque `bg/nav` fallback, dark ink. Height ≥ 56.
 - Chat bubbles: opaque, no border, one tail corner.
 - Fixed-height row with a border: `min-height`, no vertical padding.
 - Gradient + border: `background-origin: border-box`.
 - Frosted surface: solid `prefers-reduced-transparency` fallback.
 - Mobile-first. Desktop at `min-width: 1024px`. No 440/1440 queries.
-- Focus ring is an `outline`. Never remove. Only `main[tabindex="-1"]:focus` turns it off.
+- Focus ring is an `outline` (text and search fields draw it as a full-strength gradient ring). Never remove or fade it. Only `main[tabindex="-1"]:focus` turns it off.
 - Every button declares its own padding.
 - `surface/data` takes dark ink. `surface/data-deep` takes white. Don't swap.
 - `::selection`, caret, native accents bind `bg/brand`.
@@ -177,7 +181,7 @@ lib/                 date.ts, pageTitles.ts, actives.ts
 
 ### Empty states
 
-- `EmptyState` inside `HubScreen layout="plain" center="empty"`: Orb → 32 → `t-h5` title → 12 → body → `--space-hero-action` → action. No card. Never rebuild it in a screen.
+- `EmptyState` inside `HubScreen layout="plain" center="empty"`: Orb → 32 → `t-h5` title → 12 → body → `--hero-action` → action. No card. Never rebuild it in a screen.
 - `center="empty"` keeps the heading at the top and sets the block low, its button on `--cta-bottom`.
 - Orb + chat bubble screens (Welcome, `/analyses`): the orb and bubble are one group, centred between the top and the button, at least 32 from each. Button stays on `--cta-bottom`.
 - A screen's main button rests on `--cta-bottom` (120 above the nav) at every width and height: flow Continue, `/analyses`, the empty states. Taller content pushes it down; never a per-screen offset.

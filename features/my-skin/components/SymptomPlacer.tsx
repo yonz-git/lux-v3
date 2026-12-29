@@ -232,7 +232,7 @@ export function SymptomPlacer({
                   <button
                     ref={undoRef}
                     type="button"
-                    className={`${styles.undoAction} t-label pressable`}
+                    className={`${styles.undoAction} t-body3 pressable`}
                     onClick={undoReset}
                   >
                     Undo

@@ -3,7 +3,7 @@
 .term {
   text-align: start;
   cursor: help;
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-sm);
 }
 
 /* the one signal that the word does something — a dotted underline, the
@@ -14,7 +14,7 @@
   text-decoration-style: dotted;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  text-decoration-color: var(--color-text-muted);
+  text-decoration-color: var(--color-text-primary);
 
   transition:
     color var(--duration-base) var(--ease-standard),
@@ -39,7 +39,7 @@
 @media (hover: none) {
   .term:hover:not([data-active]) .word {
     color: inherit;
-    text-decoration-color: var(--color-text-muted);
+    text-decoration-color: var(--color-text-primary);
   }
 }
 
@@ -52,12 +52,12 @@
   overflow: visible;
 
   flex-direction: column;
-  gap: var(--space-2xs);
+  gap: var(--space-xs);
   width: max-content;
   max-width: min(280px, calc(100vw - 2 * var(--space-lg)));
   padding: var(--space-md) var(--space-lg);
 
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   background: rgb(
     from var(--color-surface-data) calc(r + (255 - r) * 0.1)
       calc(g + (255 - g) * 0.1) calc(b + (255 - b) * 0.1) / 0.3
@@ -67,7 +67,7 @@
   backdrop-filter: blur(var(--blur-sm)) saturate(1.4);
   /* a sage ground takes the sage's own ink — the same #2e2a3f as
      `text/primary`, bound by role (non-negotiable 17) */
-  color: var(--color-text-on-data);
+  color: var(--color-text-primary);
   text-align: start;
   white-space: normal;
 }
@@ -109,12 +109,12 @@
 
 .name,
 .role {
-  color: var(--color-text-on-data);
+  color: var(--color-text-primary);
 }
 
 .about {
-  margin-top: var(--space-2xs);
-  color: var(--color-text-on-data);
+  margin-top: var(--space-xs);
+  color: var(--color-text-primary);
 }
 
 /* the tray's own fallback: the full `surface/data` composited over

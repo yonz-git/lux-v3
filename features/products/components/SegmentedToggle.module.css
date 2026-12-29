@@ -58,7 +58,7 @@
   }
 }
 
-/* Each segment is a button — pill-shaped, `t-button-md` (14/20 Medium, the
+/* Each segment is a button — pill-shaped, `t-body3` (14/20 Medium, the
    md `Button`'s role), no UA padding (globals.css zeroes it on all buttons).
    The gradient layer sits in a pseudo-element so background-color can
    transition the solid fill independently while the gradient cross-fades via
@@ -72,11 +72,11 @@
   white-space: nowrap;
   /* `Button size="sm"` reads the same two tokens */
   min-height: var(--size-button-sm);
-  padding: 0 var(--space-button-sm-inline);
+  padding: 0 var(--space-2xl);
   border-radius: var(--radius-full);
   border: none;
   background: transparent;
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
   cursor: pointer;
   z-index: 0;
   transition:
@@ -98,8 +98,8 @@
   }
 
   .toggle:has(.segment:not(.selected):not(:disabled):hover) .segment.selected {
-    color: var(--color-text-secondary);
-    --shine-ink: var(--color-text-secondary);
+    color: var(--color-text-primary);
+    --shine-ink: var(--color-text-primary);
   }
 
   .toggle:has(.segment:not(.selected):not(:disabled):hover)
@@ -151,7 +151,7 @@
 }
 
 .segment {
-  --shine-ink: var(--color-text-secondary);
+  --shine-ink: var(--color-text-primary);
 }
 
 .segment.selected {
@@ -208,8 +208,8 @@
 }
 
 .segment.selected:disabled {
-  color: var(--color-text-secondary);
-  --shine-ink: var(--color-text-secondary);
+  color: var(--color-text-primary);
+  --shine-ink: var(--color-text-primary);
 }
 
 .segment.selected:disabled::before,

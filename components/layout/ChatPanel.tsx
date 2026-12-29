@@ -34,7 +34,7 @@ export function ChatPanel({
   /** forwarded to the scrolling body — a ref, a label, an aria role */
   bodyProps?: React.HTMLAttributes<HTMLDivElement>;
   /** a modal on a phone: the panel takes the whole screen, still floating,
-   *  inside `--space-sheet-float` and over the nav; from 1024 it is the
+   *  inside `--sheet-float` and over the nav; from 1024 it is the
    *  floating panel as usual */
   modal?: boolean;
   children: ReactNode;
@@ -52,7 +52,7 @@ export function ChatPanel({
           <span className={styles.avatar}>
             <Orb size="50px" animateIn halo />
           </span>
-          <p className="t-body1">Hi, I&rsquo;m LUX</p>
+          <p className="t-h5">Hi, I&rsquo;m LUX</p>
         </div>
 
         {onClose ? (

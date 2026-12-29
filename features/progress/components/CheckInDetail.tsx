@@ -185,7 +185,7 @@ export function CheckInDetail({ date, now }: { date: string; now: number }) {
                       <button
                         ref={noteEditRef}
                         type="button"
-                        className={`${styles.noteEdit} t-label-sm`}
+                        className={`${styles.noteEdit} tap-target t-label-sm`}
                         onClick={startEditingNote}
                       >
                         {entry.note ? "Edit note" : "Add a note"}
@@ -223,7 +223,7 @@ export function CheckInDetail({ date, now }: { date: string; now: number }) {
                         onChange={(i) => (i === 0 ? saveNote() : closeNoteEditor())}
                       />
 
-                      <p className={`${styles.noteHint} t-caption`}>
+                      <p className={`${styles.noteHint} t-label-sm`}>
                         Saving an empty note removes it from this day.
                       </p>
                     </div>

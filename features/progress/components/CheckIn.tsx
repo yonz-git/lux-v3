@@ -7,6 +7,7 @@ import { BottomNav } from "@/components/layout/BottomNav";
 import { ChatPanel } from "@/components/layout/ChatPanel";
 import { ChatBubble } from "@/components/ui/ChatBubble";
 import { Chip } from "@/components/ui/Chip";
+import { RadioGroup } from "@/components/ui/RadioGroup";
 import { Button } from "@/components/ui/Button";
 import { SmallButton } from "@/components/ui/SmallButton";
 import { Collapse } from "@/components/ui/Collapse";
@@ -198,7 +199,7 @@ export function CheckInPanel({
         }
       >
         {alreadyToday && (
-          <p className={`${styles.note} t-caption`}>
+          <p className={`${styles.note} t-label-sm`}>
             You have already checked in today, a new answer replaces it.
           </p>
         )}
@@ -208,9 +209,8 @@ export function CheckInPanel({
           <div className={styles.turn}>
             <ChatBubble from="ai" size="hero" hug>How is your skin doing today?</ChatBubble>
 
-            <div
+            <RadioGroup
               className={styles.options}
-              role="radiogroup"
               aria-label="How is your skin doing today?"
               data-reveal
             >
@@ -225,7 +225,7 @@ export function CheckInPanel({
                   onToggle={() => pickTrend(label)}
                 />
               ))}
-            </div>
+            </RadioGroup>
           </div>
 
           {/* ---- turn 2 — what specifically changed ------------------------- */}

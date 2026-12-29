@@ -81,7 +81,7 @@ export function SkinHealth({ now }: { now: number }) {
     <HubScreen nav="my-skin" layout="plain">
       <div className={styles.page}>
         <header className={styles.header}>
-          <h1 className="t-h2">Everything we know about your Skin</h1>
+          <h1 className="t-h3">Everything we know about your Skin</h1>
         </header>
 
         <DataCard
@@ -163,7 +163,7 @@ export function SkinHealth({ now }: { now: number }) {
                 />
               )}
             </div>
-            <div className={`${styles.ticks} t-caption`}>
+            <div className={`${styles.ticks} t-label-sm`}>
               <span>{formatShort(from)}</span>
               <span>
                 {formatShort(

@@ -1,7 +1,7 @@
 /* The check-in as an overlay on `/myskin` — see CheckInOverlay.tsx.
 
    No panel geometry lives here. `ChatPanel` owns the surface (375 mobile / 450
-   desktop, the 36 radius, its gradient); this file only reproduces the FRAME
+   desktop, the 32 radius, its gradient); this file only reproduces the FRAME
    the routed check-in gets from `.screen[data-layout="panel"]` — the same top
    inset, the same mobile margins and the same nav reservation — so the panel
    lands in the identical place whether it was routed to or opened over the
@@ -68,14 +68,14 @@
 }
 
 /* on a phone the panel takes the whole screen over the nav (`ChatPanel
-   modal`), floating `--space-sheet-float` in from every edge, or the safe
+   modal`), floating `--sheet-float` in from every edge, or the safe
    area where that is deeper */
 @media (max-width: 1023.98px) {
   .overlay {
-    padding: max(var(--space-sheet-float), env(safe-area-inset-top))
-      max(var(--space-sheet-float), env(safe-area-inset-right))
-      max(var(--space-sheet-float), env(safe-area-inset-bottom))
-      max(var(--space-sheet-float), env(safe-area-inset-left));
+    padding: max(var(--sheet-float), env(safe-area-inset-top))
+      max(var(--sheet-float), env(safe-area-inset-right))
+      max(var(--sheet-float), env(safe-area-inset-bottom))
+      max(var(--sheet-float), env(safe-area-inset-left));
   }
 }
 

@@ -42,7 +42,7 @@
 @property --shine-ink {
   syntax: "<color>";
   inherits: true;
-  initial-value: #25294a; /* --color-text-ink: a registered default can't read a token */
+  initial-value: #25294a; /* --color-text-primary: a registered default can't read a token */
 }
 
 @property --specular-angle {
@@ -73,7 +73,7 @@ html::-webkit-scrollbar {
 
 body {
   font-family: var(--font-family-sans);
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--font-weight-medium);
   color: var(--color-text-primary);
   overflow-wrap: break-word;
   background: var(--color-gradient-canvas-mid);
@@ -148,93 +148,52 @@ main[tabindex="-1"]:focus-visible {
 }
 
 /* ============================================================================
-   TYPE RAMP — one class per job; values live in tokens.css.
+   TYPE RAMP — twelve roles, one per distinct look; values live in tokens.css.
 
-   Two families: Manrope for headings (`t-h4` and up, the headline) and card
-   overlines; Figtree for everything else. Two line heights: headings, titles
-   and figures on `--line-height-heading`; running text, item names, labels
-   and controls on `--line-height-text`. An item name (`t-h6`) is body-sized
-   and wraps beside body text, so it shares the body's leading.
+   A role is a look, not a job: a chip label and reading text share `t-body2`
+   because they render the same. Two families: Manrope for headings (`t-h3`,
+   `t-h4`) and card overlines, Figtree for everything else. Two line heights:
+   `--line-height-heading` for headings, titles and figures,
+   `--line-height-text` for text, labels and controls.
 
-     headline    36 → 44 Medium        Welcome's line
-     h2          28 → 32 Medium        a section heading on a wide screen
-     h4-h3       22 Medium             every page <h1>
-     h4          20 Medium             sheet and tray titles
-     h5          18 Regular            a card's headline, an empty state's title
-     h6          16 Medium             a row or item title: product names
-     body1       18 Regular            the chat panel's lead
-     body2       16 Regular            reading text: summaries, advice, notes
-     body3       14 Regular            supporting text: hints, empty notes,
-                                       read-only labels
-     label       14 Medium             form labels, list headings, small actions
-     label-h6    14 → 16 Medium        an option row's label
-     label-sm    12 Medium             meta under a title, pills and tags
-     caption     12 Regular            fine print
-     overline    14.4 ExtraBold caps   a card's section label
-     metric1/2/3 56 / 40 / 20 Light    figures
+     h3           22 Manrope Medium    every page <h1>
+     h4           20 Manrope Medium    sheet and tray titles
+     h5           18 Medium            a card's headline, an empty state's title
+     h6           16 Medium            an item's name: product names
+     body2        16 Medium            reading text, chips, large button labels
+     body3        14 Medium            supporting text, form labels, small
+                                       button labels, the nav
+     body3-body2  14 → 16 Medium       option rows, disclosures, helper text
+     label-sm     12 Medium            meta under a title, pills, fine print
+     overline     14.4 ExtraBold caps  a card's section label
+     metric1/2/3  56 / 40 / 20 Light   figures
    ========================================================================== */
 
-.t-h1,
-.t-h2,
 .t-h3,
 .t-h4,
 .t-h5,
 .t-h6,
-.t-body1,
 .t-body2,
 .t-body3,
-.t-label,
+.t-body3-body2,
 .t-label-sm,
-.t-caption,
 .t-overline,
-.t-button,
-.t-button-primary,
-.t-button-md,
-.t-button-sm,
-.t-nav,
 .t-metric1,
 .t-metric2,
-.t-metric3,
-.t-display1,
-.t-display2,
-.t-h4-h3,
-.t-h3-h2,
-.t-body2-body1,
-.t-body3-body2,
-.t-label-h6,
-.t-kicker,
-.t-headline,
-.t-brand,
-.t-chip {
+.t-metric3 {
   margin: 0;
 }
 
 /* Headings and card overlines are set in the display font (Manrope); t-h5
    and t-h6 label data (names, counts, dates) and stay in the body font. */
-.t-display1,
-.t-display2,
-.t-h1,
-.t-headline,
-.t-h2,
 .t-h3,
-.t-h3-h2,
 .t-h4,
-.t-h4-h3,
 .t-overline {
   font-family: var(--font-family-display);
 }
 
-/* the heading line height — every heading role, the item name and the card
-   overline included */
-.t-display1,
-.t-display2,
-.t-h1,
-.t-headline,
-.t-brand,
-.t-h2,
+/* the heading line height: headings, titles, card overlines and figures */
 .t-h3,
-.t-h4-h3,
-.t-h3-h2,
 .t-h4,
 .t-h5,
 .t-h6,
@@ -245,61 +204,16 @@ main[tabindex="-1"]:focus-visible {
   line-height: var(--line-height-heading);
 }
 
-/* the text line height — text, labels and controls, never a heading */
-.t-body1,
+/* the text line height: text, labels and controls, never a heading */
 .t-body2,
-.t-body2-body1,
 .t-body3,
 .t-body3-body2,
-.t-kicker,
-.t-chip,
-.t-label,
-.t-label-h6,
-.t-nav,
-.t-label-sm,
-.t-caption,
-.t-button,
-.t-button-primary,
-.t-button-md,
-.t-button-sm {
+.t-label-sm {
   line-height: var(--line-height-text);
 }
 
-.t-display1,
-.t-display2,
-.t-h1,
-.t-headline {
-  font-size: var(--font-size-headline);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: var(--tracking-headline);
-}
-.t-headline b,
-.t-headline strong {
-  font-weight: var(--font-weight-bold);
-  color: var(--color-bg-brand);
-}
-.t-kicker {
-  font-size: var(--font-size-sm); /* 16 */
-  font-weight: var(--font-weight-regular);
-  color: var(--color-text-secondary);
-}
-.t-brand {
-  font-size: var(--font-size-lg); /* 20 */
-  font-weight: var(--font-weight-bold);
-  letter-spacing: var(--tracking-brand);
-}
-
-.t-h2 {
-  font-size: var(--font-size-h2);
-  font-weight: var(--font-weight-medium);
-}
-.t-h3,
-.t-h4-h3 {
-  font-size: var(--font-size-h3);
-  font-weight: var(--font-weight-medium);
-}
-.t-h3-h2 {
-  font-size: var(--font-size-h3-h2);
+.t-h3 {
+  font-size: var(--font-size-h3); /* 22 */
   font-weight: var(--font-weight-medium);
 }
 .t-h4 {
@@ -308,56 +222,28 @@ main[tabindex="-1"]:focus-visible {
 }
 .t-h5 {
   font-size: var(--font-size-md); /* 18 */
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--font-weight-medium);
 }
 .t-h6 {
   font-size: var(--font-size-sm); /* 16 */
   font-weight: var(--font-weight-medium);
 }
 
-.t-body1 {
-  font-size: var(--font-size-md); /* 18 */
-  font-weight: var(--font-weight-regular);
-}
 .t-body2 {
   font-size: var(--font-size-sm); /* 16 */
-  font-weight: var(--font-weight-regular);
-}
-.t-body2-body1 {
-  font-size: var(--font-size-body2-body1);
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--font-weight-medium);
 }
 .t-body3 {
   font-size: var(--font-size-xs); /* 14 */
-  font-weight: var(--font-weight-regular);
-}
-.t-body3-body2 {
-  font-size: var(--font-size-body3-body2);
-  font-weight: var(--font-weight-regular);
-}
-
-.t-label,
-.t-nav {
-  font-size: var(--font-size-xs); /* 14 */
-  font-weight: var(--font-weight-semibold);
-}
-/* an option row's label: `t-label` on a phone, `t-h6`'s size from 1024 */
-.t-label-h6 {
-  font-size: var(--font-size-xs); /* 14 */
   font-weight: var(--font-weight-medium);
 }
-@media (min-width: 1024px) {
-  .t-label-h6 {
-    font-size: var(--font-size-sm); /* 16 */
-  }
+.t-body3-body2 {
+  font-size: var(--font-size-body3-body2); /* 14 → 16 */
+  font-weight: var(--font-weight-medium);
 }
 .t-label-sm {
   font-size: var(--font-size-3xs); /* 12 */
   font-weight: var(--font-weight-medium);
-}
-.t-caption {
-  font-size: var(--font-size-3xs); /* 12 */
-  font-weight: var(--font-weight-regular);
 }
 .t-overline {
   font-size: var(--font-size-overline); /* 14.4 */
@@ -367,29 +253,6 @@ main[tabindex="-1"]:focus-visible {
   /* all capitals, so the box is trimmed to them: the card's padding reaches
      the letters, not the line height's leading above them */
   text-box: trim-both cap alphabetic;
-}
-
-/* the chip label */
-.t-chip {
-  font-size: var(--font-size-sm); /* 16 */
-  font-weight: var(--font-weight-regular);
-}
-
-/* buttons — the full-width pill takes one step more than the small ones so
-   the flow's `Continue` still leads its screen */
-.t-button {
-  font-size: var(--font-size-button); /* 15 */
-  font-weight: var(--font-weight-medium);
-}
-/* the large primary's label: 16 on a phone, 15 from 1024 */
-.t-button-primary {
-  font-size: var(--font-size-button-primary);
-  font-weight: var(--font-weight-medium);
-}
-.t-button-md,
-.t-button-sm {
-  font-size: var(--font-size-xs); /* 14 */
-  font-weight: var(--font-weight-medium);
 }
 
 /* the metric ramp — figures on data cards, in the body font */
@@ -409,28 +272,20 @@ main[tabindex="-1"]:focus-visible {
   font-size: var(--font-size-lg); /* 20 */
 }
 
-/* Typographic wrapping — applied BY ROLE, the same way tabular figures are. */
+/* Typographic wrapping, applied by role. Text roles wrap `pretty`; a control's
+   one-line label shares them, and on one line `pretty` changes nothing. */
 
-.t-h1,
-.t-h2,
 .t-h3,
 .t-h4,
 .t-h5,
-.t-h6,
-.t-h4-h3,
-.t-h3-h2,
-.t-headline,
-.t-display1,
-.t-display2 {
+.t-h6 {
   text-wrap: balance;
 }
 
-.t-body1,
 .t-body2,
 .t-body3,
-.t-body2-body1,
 .t-body3-body2,
-.t-caption {
+.t-label-sm {
   text-wrap: pretty;
 }
 
@@ -487,7 +342,7 @@ main[tabindex="-1"]:focus-visible {
 }
 /* a hub with no visible heading opens lower, so its first card has air above */
 .screen[data-title-hidden] {
-  --content-top: var(--space-4xl); /* 40 */
+  --content-top: var(--space-5xl); /* 48 */
 }
 /* the flow screens open 12 from the top */
 .screen[data-layout="flow"] {
@@ -541,7 +396,7 @@ main[tabindex="-1"]:focus-visible {
 
   .screen[data-layout="hub"] {
     padding-bottom: calc(
-      var(--nav-inset-bottom) + var(--size-nav-height) + var(--space-4xl)
+      var(--nav-inset-bottom) + var(--size-nav-height) + var(--space-5xl)
     );
   }
 
@@ -556,18 +411,18 @@ main[tabindex="-1"]:focus-visible {
   @media (max-height: 860px) {
     .screen[data-layout="hub"][data-center] {
       padding-bottom: calc(
-        var(--nav-inset-bottom) + var(--size-nav-height) + var(--space-4xl)
+        var(--nav-inset-bottom) + var(--size-nav-height) + var(--space-5xl)
       );
     }
   }
 
   .screen {
     background: var(--gradient-canvas-desktop);
-    /* 64 top, half the 120 it was.
+    /* 48 top.
        No bottom reservation: on desktop the nav floats over the content region
        rather than sitting in the layout flow, which is how the Figma frame is
        built, and it is what puts the hero at the right height. */
-    padding: var(--space-6xl) var(--margin-desktop) 0; /* 64 */
+    padding: var(--space-5xl) var(--margin-desktop) 0; /* 48 */
   }
 }
 
@@ -581,7 +436,7 @@ main[tabindex="-1"]:focus-visible {
 .frosted-row {
   background: var(--color-surface-frost-light);
   border: var(--border-width-hairline) solid var(--color-border-glass);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-panel);
   -webkit-backdrop-filter: blur(var(--blur-card));
   backdrop-filter: blur(var(--blur-card));
@@ -1389,7 +1244,7 @@ main[tabindex="-1"]:focus-visible {
 }
 
 [data-tray="tray"].sheet-grow {
-  --sheet-grow-radius: var(--radius-3xl);
+  --sheet-grow-radius: var(--radius-xl);
   animation: lux-sheet-grow var(--duration-slower) var(--ease-standard)
     backwards;
 }
@@ -1416,12 +1271,12 @@ main[tabindex="-1"]:focus-visible {
     transform: translate(-50%, -50%);
     max-height: calc(
       100dvh - var(--size-nav-height) - var(--nav-inset-bottom) -
-        var(--space-2xl) - var(--space-4xl)
+        var(--space-2xl) - var(--space-5xl)
     );
     width: calc(100% - 2 * var(--space-lg));
     max-width: var(--width-card-focus); /* 640 */
     padding: var(--space-5xl);
-    border-radius: var(--radius-3xl);
+    border-radius: var(--radius-xl);
     box-shadow: var(--shadow-sheet-desktop);
     animation-name: lux-fade-in;
   }
@@ -2026,12 +1881,12 @@ html[data-entrance-hold] .screen {
    PANEL  the frost box inside it (and the Storyboard's description card):
           `--color-panel` (30% — toned down on the canvas from
           `surface/frost-light`'s 55%), a 1px glass edge, a white inset rim,
-          12 blur, radius 28. Ink on it is the app's dark ink. Every
+          12 blur, `--radius-lg`. Ink on it is the app's dark ink. Every
           investigation question sits in one.
    ========================================================================== */
 
 .sheet {
-  border-radius: var(--radius-sheet) var(--radius-sheet) var(--radius-sheet-foot) var(--radius-sheet-foot);
+  border-radius: var(--radius-xl);
   background: var(--surface-sheet);
   box-shadow: var(--shadow-sheet);
   -webkit-backdrop-filter: blur(var(--blur-card)) saturate(1.4);
@@ -2040,7 +1895,7 @@ html[data-entrance-hold] .screen {
 }
 
 .panel {
-  border-radius: var(--radius-panel);
+  border-radius: var(--radius-lg);
   background: var(--color-panel-data);
   box-shadow: var(--shadow-frosted-row);
   -webkit-backdrop-filter: blur(12px);

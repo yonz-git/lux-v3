@@ -77,7 +77,7 @@ export function SymptomTrend({
               {[...TREND_BANDS].reverse().map((b, i) => (
                 <span
                   key={b.label}
-                  className="t-caption"
+                  className="t-label-sm"
                   style={{ "--i": i } as CSSProperties}
                 >
                   {b.label}
@@ -126,12 +126,12 @@ export function SymptomTrend({
           </div>
 
           <div className={styles.days} aria-hidden="true">
-            <span className={`${styles.month} t-caption`}>{monthSpan(days)}</span>
+            <span className={`${styles.month} t-label-sm`}>{monthSpan(days)}</span>
             <div className={styles.dayTrack}>
               {days.map((d, i) => (
                 <span
                   key={toIso(d)}
-                  className={`${styles.day} t-caption`}
+                  className={`${styles.day} t-label-sm`}
                   data-today={sameDay(d, today) || undefined}
                   style={
                     { left: `${(i / (TREND_DAYS - 1)) * 100}%`, "--i": i } as CSSProperties

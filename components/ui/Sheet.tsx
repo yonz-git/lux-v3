@@ -145,7 +145,7 @@ export function Sheet({
         )}
         {children}
         {dismiss === "label" && (
-          <button type="button" className={`${styles.dismiss} t-label`} onClick={onClose}>
+          <button type="button" className={`${styles.dismiss} tap-target t-body3`} onClick={onClose}>
             {dismissLabel}
           </button>
         )}

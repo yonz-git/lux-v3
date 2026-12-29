@@ -775,7 +775,7 @@ export function Tweak({ src = "/investigation/start" }: { src?: string }) {
 
             {target && (
               <div className={styles.picked}>
-                <p className="t-label">{target.label}</p>
+                <p className="t-body3">{target.label}</p>
                 <p className={`${styles.meta} t-label-sm`}>
                   {rect ? `${(rect.width / 16).toFixed(2)} × ${(rect.height / 16).toFixed(2)}rem · ` : ""}
                   {target.count} on the screen

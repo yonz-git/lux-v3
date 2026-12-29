@@ -31,7 +31,7 @@ export function PriorityList({ entries }: { entries: PriorityEntry[] }) {
             {entry.missing.length > 0 ? (
               <Section title="Missing information" items={entry.missing} muted />
             ) : null}
-            <p className={`${styles.tail} t-caption`}>
+            <p className={`${styles.tail} t-label-sm`}>
               Pausing this one for four weeks would tell you the most about it.
               It is a place to start, not a verdict.
             </p>

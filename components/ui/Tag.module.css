@@ -11,7 +11,7 @@
 .tag[data-variant="neutral"] {
   background: var(--color-glass);
   border-color: var(--color-border-glass);
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
 }
 .tag[data-variant="brand"] {
   background: var(--color-bg-brand);

@@ -13,7 +13,7 @@
 }
 
 .month {
-  color: var(--color-text-on-data);
+  color: var(--color-text-primary);
   font-weight: var(--font-weight-bold); /* 700 */
   /* trimmed to its capitals and baseline, as the cards' overlines, so it
      centres on the arrows by its letters */
@@ -23,7 +23,7 @@
 .arrows {
   display: flex;
   align-items: center;
-  gap: var(--space-group); /* 4 */
+  gap: var(--space-pill-gap); /* 4 */
 }
 
 .arrowIcon {
@@ -47,7 +47,7 @@
 
 .weekday {
   display: block;
-  color: var(--color-text-muted);
+  color: var(--color-text-primary);
 }
 
 /* 4 above EVERY row, including the first — which is also the 4 the comp puts
@@ -114,10 +114,22 @@
     scale var(--duration-slow) var(--ease-standard) var(--duration-base);
 }
 
+/* the touch area is the day's whole cell: 44 tall, and as wide as the disc and
+   the gap beside it */
+.day[data-checked-in]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(36px + var(--space-xs));
+  height: var(--size-touch-target);
+  transform: translate(-50%, -50%);
+}
+
 @starting-style {
   .day[data-checked-in][data-just-checked] {
     background-color: transparent;
-    color: var(--color-text-on-data);
+    color: var(--color-text-primary);
     scale: 0.8;
   }
 }
@@ -164,7 +176,7 @@
 }
 
 .legendLabel {
-  color: var(--color-text-muted);
+  color: var(--color-text-primary);
 }
 
 .cell {

@@ -8,7 +8,6 @@
     #b8cecf 53.77%,
     #94a0af 105.01%
   );
-  --chat-panel-radius: 36px;
 
   width: 100%;
   max-width: var(--size-nav-width-mobile);
@@ -20,7 +19,7 @@
   flex-direction: column;
 
   padding: var(--space-lg) var(--space-xl) var(--space-2xl);
-  border-radius: var(--chat-panel-radius);
+  border-radius: var(--radius-xl);
   background: var(--chat-panel-gradient);
   box-shadow: var(--shadow-frosted-card-desktop), var(--shadow-frosted-data);
   /* the frame is overflow-clip; a footer's drop shadow is clipped in the comp
@@ -111,7 +110,7 @@
 }
 
 /* MODAL, on a phone: as wide and tall as the frame around it allows (the
-   overlay keeps `--space-sheet-float` clear on every side) */
+   overlay keeps `--sheet-float` clear on every side) */
 @media (max-width: 1023.98px) {
   .panel[data-modal] {
     max-width: none;

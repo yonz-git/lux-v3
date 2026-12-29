@@ -9,10 +9,10 @@
   justify-content: center;
   gap: 0.5625rem; /* the reference's glyph-to-label gap */
   min-height: var(--size-chip);
-  padding: 0 var(--space-chip-inline);
+  padding: 0 var(--space-lg);
   border: var(--border-width-hairline) solid var(--chip-edge);
   border-radius: var(--radius-full);
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
   background: var(--color-glass);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), var(--chip-lift);
   -webkit-backdrop-filter: blur(10px);
@@ -73,7 +73,7 @@
 
 .chip[data-selected="true"][data-muted] {
   --chip-edge: var(--color-border-brand-tint);
-  color: var(--color-text-brand);
+  color: var(--color-text-primary);
   background-color: var(--color-surface-brand-tint);
 }
 
@@ -100,7 +100,7 @@
 /* step 1's symptom chips (Chip.tsx `size="small"`) */
 .chip[data-size="small"] {
   min-height: var(--size-chip-sm);
-  padding: 0 var(--space-xl);
+  padding: 0 var(--space-lg);
 }
 
 /* the 44 hit area — invisible, never a bigger pill */

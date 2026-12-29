@@ -111,7 +111,7 @@ export function BottomNav({
           <>
             <Icon className={styles.icon} />
             <span
-              className={isActive ? `${styles.label} t-nav` : "visually-hidden"}
+              className={isActive ? `${styles.label} t-body3` : "visually-hidden"}
               data-nav-label={isActive || undefined}
             >
               {label}

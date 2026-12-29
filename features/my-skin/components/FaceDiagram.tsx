@@ -436,6 +436,7 @@ export function FaceDiagram(props: FaceDiagramProps) {
       /* the entrance — the drawing, then the pills, then the callouts; see
          "THE FACE ENTRANCE" in app/globals.css */
       data-motion="face"
+      data-nested={readOnly || undefined}
       onPointerDown={(e) => {
         touching.current = e.pointerType === "touch";
       }}
@@ -581,6 +582,7 @@ export function FaceDiagram(props: FaceDiagramProps) {
               onPointerEnter={enter({ region: r.id })}
               onPointerLeave={leave}
             >
+              <span className={styles.hit} aria-hidden="true" />
               {/* the label is its own element so the glint lights the words and
                   not the pill; keyed on the run, so a new glint restarts it */}
               <span
@@ -619,7 +621,7 @@ export function FaceDiagram(props: FaceDiagramProps) {
               {props.otherLocations.map((c) => (
                 <li key={c}>
                   <span
-                    className={`${styles.readOnlyChip} t-label`}
+                    className={`${styles.readOnlyChip} t-body3`}
                     data-lit={litChips.has(c) || undefined}
                     data-tap-light
                     onPointerEnter={enter({ chip: c })}

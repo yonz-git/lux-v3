@@ -127,7 +127,7 @@ export function QuestionScreen({
               className={
                 id === "start"
                   ? "visually-hidden"
-                  : `${styles.title} t-h4-h3`
+                  : `${styles.title} t-h3`
               }
             >
               {title}

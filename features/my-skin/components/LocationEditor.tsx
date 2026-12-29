@@ -18,7 +18,7 @@ export function LocationEditor({ idPrefix }: { idPrefix: string }) {
     <div className={styles.editor}>
       <SymptomPlacer />
       <div className={styles.field}>
-        <label className={`${styles.label} t-label`} htmlFor={dateId}>
+        <label className={`${styles.label} t-body3`} htmlFor={dateId}>
           Started on
         </label>
         <DateField

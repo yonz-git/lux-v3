@@ -13,7 +13,7 @@
   aspect-ratio: 392 / 300;
   max-height: 300px;
 
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-lg);
   background: var(--color-surface-data);
   box-shadow: var(--shadow-frosted-data);
   -webkit-backdrop-filter: blur(var(--blur-card));
@@ -24,7 +24,7 @@
   height: calc(160 / 300 * 100%);
   aspect-ratio: 300 / 200;
   border: var(--border-width-thick) dashed var(--color-effect-rim-highlight);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
 }
 
 .captured {
@@ -50,11 +50,11 @@
   align-items: center;
   gap: var(--space-sm);
   text-align: center;
-  color: var(--color-text-on-data);
+  color: var(--color-text-primary);
 }
 
 .helper {
-  color: var(--color-text-on-data-secondary);
+  color: var(--color-text-primary);
 }
 
 /* copy centred between two equal columns: the aside on the right, an empty

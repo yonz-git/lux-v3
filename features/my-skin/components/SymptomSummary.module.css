@@ -11,13 +11,13 @@
   /* 24 round the card; the rows carry 12 above and below themselves, so the
      foot takes 12 and the overline needs no margin of its own */
   padding: var(--space-gutter) var(--space-gutter) var(--space-md);
-  border-radius: var(--radius-panel); /* 28 */
+  border-radius: var(--radius-lg);
   color: var(--color-text-primary);
 }
 
 .overline {
   margin: 0;
-  color: var(--color-text-muted);
+  color: var(--color-text-primary);
 }
 
 .rows {

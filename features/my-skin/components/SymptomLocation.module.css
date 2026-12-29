@@ -23,7 +23,7 @@
   flex-direction: column;
   min-width: 0;
   padding-left: calc(var(--space-lg) + var(--space-md)); /* 28 */
-  color: var(--color-text-on-data);
+  color: var(--color-text-primary);
 }
 
 /* ---- the rows ------------------------------------------------------------- */
@@ -81,7 +81,7 @@
 
 .name {
   margin: 0;
-  color: var(--color-text-on-data);
+  color: var(--color-text-primary);
   transition: opacity var(--duration-slow) var(--ease-standard);
 }
 
@@ -89,10 +89,10 @@
 .places {
   display: flex;
   flex-wrap: wrap;
-  margin: var(--space-2xs) 0 0; /* 2 */
+  margin: var(--space-xs) 0 0; /* 4 */
   padding: 0;
   list-style: none;
-  color: var(--color-text-on-data-muted);
+  color: var(--color-text-primary);
   transition: opacity var(--duration-slow) var(--ease-standard);
 }
 
@@ -103,7 +103,7 @@
 
 .empty {
   margin: 0;
-  color: var(--color-text-on-data-muted);
+  color: var(--color-text-primary);
 }
 
 /* ---- hover — the diagram's own reading aid, from the words ---------------- */
@@ -132,15 +132,15 @@
 .pair {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2xs); /* 2 */
+  gap: var(--space-xs); /* 4 */
 }
 
 .metaLabel {
   margin: 0;
-  color: var(--color-text-on-data-muted);
+  color: var(--color-text-primary);
 }
 
 .metaValue {
   margin: 0;
-  color: var(--color-text-on-data);
+  color: var(--color-text-primary);
 }

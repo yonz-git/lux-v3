@@ -20,7 +20,7 @@
 }
 
 .field::placeholder {
-  color: var(--color-text-muted);
+  color: var(--color-text-primary);
 }
 
 .wrap {
@@ -58,7 +58,7 @@
 }
 
 .wrap:focus-within::after {
-  opacity: 0.3;
+  opacity: 1;
 }
 
 @media (min-width: 1024px) {

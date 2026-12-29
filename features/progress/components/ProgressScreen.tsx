@@ -144,7 +144,7 @@ export function ProgressScreen({ now }: { now: number }) {
         </Button>
 
         {lastCheckIn && (
-          <p className={`${styles.lastCheckInDesktop} t-caption`}>
+          <p className={`${styles.lastCheckInDesktop} t-label-sm`}>
             {lastCheckIn}
           </p>
         )}
@@ -155,7 +155,7 @@ export function ProgressScreen({ now }: { now: number }) {
       </Button>
 
       {lastCheckIn && (
-        <p className={`${styles.lastCheckIn} t-caption`}>{lastCheckIn}</p>
+        <p className={`${styles.lastCheckIn} t-label-sm`}>{lastCheckIn}</p>
       )}
 
       <CheckInOverlay

@@ -166,7 +166,7 @@ function CategoryGroup({
           <span className={`${styles.categoryName} t-h6`}>
             {BUCKET_LIST_TITLE[bucket]}
           </span>
-          <span className={`${styles.window} t-label`}>
+          <span className={`${styles.window} t-body3`}>
             <span className={styles.meter} aria-hidden="true">
               {[1, 2, 3].map((i) => (
                 <span
