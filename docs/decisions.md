@@ -1,14 +1,13 @@
 # LUX — decision record
 
 Why this build diverges from Figma, and what earlier versions got wrong. Every
-entry here is history plus rationale: the RULES themselves live in `AGENTS.md`,
-and each screen's own reasoning is repeated in the doc comment at the top of its
-component, where it cannot drift from the code it describes.
+entry here is history plus rationale: the RULES themselves live in `AGENTS.md`.
+Code comments say what a thing is, and only why when the code can't show it.
+History stays here and in git, never in the code.
 
 **Read a section here before you change the flow, the surfaces or the copy of
 that nav section** — the ⚠️ blocks record decisions that a comp will contradict,
-so "fixing" the code to match Figma is how they get undone. For ordinary work,
-the component's own doc comment is enough.
+so "fixing" the code to match Figma is how they get undone.
 
 **Figma file:** `wIftBhzkn8E4wjZwgdH71n` · **Screens page:** `06. Screen
 Designs` (`453:2252`). Each section has a `HANDOFF — *` annotation panel beside
@@ -1637,6 +1636,26 @@ risk. All are on the missing-from-the-DS list.
 
 ---
 
+## The Product library is one module (7 Nov 2026)
+
+`features/products/library.ts` holds the rules and `useProductLibrary` the store
+and the undo. The seeded-or-theirs rule had lived in every caller, and it failed
+five ways: an emptied list came back seeded on reload, a first add from
+`/check/new` cut the seeded five down to one, a product added from that tray
+never joined the check, a timestamped `addedOn` missed its add day and the trend,
+and Analysis's reminder read the raw store.
+
+- **`LibraryStart` is required, never defaulted.** The optional `base = []` is how
+  `CheckBuilder` got it wrong without anything saying so.
+- **Step 5 stays `empty`.** The open question in `lib/demo.ts` is still open; this
+  did not decide it.
+- **`CheckBuilder` keeps diffing rather than being told what was added.** Holding
+  the ids from when the tray opened keeps "removed in the tray again" correct for
+  free, which a report from the tray would have to handle.
+- **`npm test` is `node --test`, with no framework.** Node strips the types and
+  `scripts/test-resolve.mjs` resolves `@/`. It runs pure modules only, so anything
+  importing JSX, such as `progress.ts`, needs its rules moved out to be tested.
+
 ## PERSISTENCE — the store is SPLIT, and only completed records are written
 
 **6 Sep 2026.** Everything the user did lived in RAM and died on refresh. That
@@ -3189,3 +3208,208 @@ reduced-motion collapse sets `animation-duration: 0.01ms` and leaves
 from delays would still take 2.5 real seconds for a user who asked for no
 motion, holding them on a static logo. Built from keyframe percentages, the
 whole thing collapses with the duration and is over in a frame.
+
+## Every sheet is a centred dialog, on mobile too (19 Nov 2026)
+
+Asked for directly: on mobile the add-product sheet sat docked to the bottom
+edge, and searching in it felt uncomfortable. `Sheet` now has one shape at
+every width, the desktop dialog, centred in the viewport and inset from the
+screen's sides on mobile. The drag handle and its pull-to-close are gone with
+the dock; a sheet closes with its ✕ or label, the scrim, or Escape. Don't bring
+the bottom sheet back for mobile.
+
+## The prototype starts fresh on every visit (19 Nov 2026)
+
+Asked for directly: "always start as empty and fresh without previous profile
+for prototype". Two things went:
+
+- **Saving.** Nothing is written to the browser. Answers live in memory for one
+  page load, so a reload is a fresh start. `lib/store/persistence.ts` (the
+  forever slice and the 24h flow slice) is deleted; it is in git at `5bf8ba3`
+  if saving comes back. Every key an earlier build saved is deleted on load
+  (`RETIRED_STORAGE_KEYS`).
+- **The demo.** `lib/demo.ts` (the seeded skin profile and five products), the
+  seeded check-ins on Progress and the seeded analyses in CHECK's history are
+  gone. This supersedes "The Product library is one module": there is no
+  seeded or untouched library and no `LibraryStart`, and the library starts
+  empty.
+
+One rule decides whether there is anything to show: `hasInvestigation()` in
+`progress.ts`, true once step 4's date is answered. Until then `/progress` and
+the check-in screens show `ProgressEmpty`, and `/check`, `/check/new` and
+`/check/results` show `CheckNoProfile`.
+
+
+## Progress moves into My skin (19 Nov 2026)
+
+Progress showed the same skin profile as the My skin recap and used the same
+`hasInvestigation()` gate, so the two tabs were one section split in two. Step
+one: the Progress tab is gone from `BottomNav` (three tabs: My skin, Analysis,
+Products) and `/progress*` screens light My skin. The My skin tab opens the
+questionnaire until there is a profile, then `/progress`.
+
+## Answers are saved between visits again (20 Nov 2026)
+
+A finished skin profile vanished on every reload, which made the prototype
+feel broken. `InvestigationProvider` now saves the answers to `localStorage`
+under `lux.answers.v3` and loads them on mount. Mid-task state
+(`TRANSIENT_KEYS`: product draft, scan, queries, check basket, the check being
+viewed) is not saved. This supersedes "The prototype starts fresh on every
+visit" for persistence; there is still no demo data.
+
+## One text colour on data surfaces (21 Nov 2026)
+
+`--color-text-on-data-secondary` and `-muted` were `#354446`, a sage-tinted
+grey. They now point at `--color-text-ink` (`#5962a3`), so body text and labels
+on data cards match the rest of the app. This supersedes the `#354446` choice
+in "the on-data text tiers" above.
+`--color-text-secondary` (was the grey `#4b4b57`) points at the ink too, so
+plain text across the app is one colour.
+
+## The symptom trend card goes light (21 Nov 2026)
+
+The trend card on Progress was the deep teal `--gradient-routine` with white
+text. It is now the plain `DataCard` glass, like the other Progress cards. Its
+one-line reading under the title ("From moderate to mild in 2 days") is gone;
+Skin health still shows it. The Day pill no longer adds height to the heading
+row, so the overline sits on the same line as the cards beside it.
+Its text, line, dot and pills are the light-surface styles the chart already
+had; the bands are the ink at 5% and 10% (`--color-trend-band*`). The routine
+card on Products keeps the deep teal.
+
+## Regular text draws at 500 (21 Nov 2026)
+
+Text at 400 read too faint on the glass surfaces. `--font-weight-regular` is
+now 500, so every role and the body that used Regular draws at Medium. Light
+(300, the metric figures) is unchanged.
+
+
+## Twelve type roles (21 Dec 2026)
+
+The ramp went from 32 roles to 12: `t-h3`, `t-h4`, `t-h5`, `t-h6`, `t-body2`,
+`t-body3`, `t-body3-body2`, `t-label-sm`, `t-overline` and `t-metric1/2/3`. A
+role is now a distinct look, not a job.
+- Deleted, unused or only on the styleguide: `t-display1`, `t-display2`,
+  `t-h1`, `t-h3-h2`, `t-headline`, `t-kicker`, `t-brand`.
+- Merged, identical once Regular became 500: `t-button-primary` and
+  `t-button` into `t-body2`; `t-button-md`, `t-button-sm` into `t-body3`; `t-chip` into `t-body2`; `t-caption` into `t-label-sm`;
+  `t-h4-h3` (22 at every width, so the name was wrong) into `t-h3`.
+- Merged with a visible change: `t-label` and `t-nav`, 14/600, into `t-body3` (the docs
+  already said 500); large button labels 15 → 16; `t-h2` (Skin health's
+  title, the one page `<h1>` off the rule) 28–32 → 22; `t-body1` (the chat
+  panel's lead) into `t-h5`, leading 1.4 → 1.2; `t-label-h6` (stepped at 1024)
+  into the fluid `t-body3-body2`; `t-body2-body1` 16–18 → 16.
+Controls now share text roles, so they wrap `pretty`. On a one-line label
+that changes nothing. This supersedes "the control classes are excluded" in
+"Where a line breaks is the ramp's decision, not the screen's".
+Also superseded: non-negotiable 16's `t-h4-h3` is now `t-h3`, and the wrap
+table in "Where a line breaks…" lists roles that no longer exist.
+
+## Eight spacing steps, three roles (21 Dec 2026)
+
+Spacing went from 23 tokens to 11: the steps 4, 8, 12, 16, 20, 24, 32, 48 and
+the roles `pill-gap` (4), `gutter` (24) and `panel` (32).
+- Merged with no visible change: `group` into `pill-gap` (both 4); `inset`
+  into `sm` (8). `--cta-bottom` and `--cta-bottom-flow` hold their own 120 and
+  64; the trend card's pill uses 48 for its cancelling negative margin.
+- Moved out of spacing, renamed: `--optical-lift` (type), `--sheet-float`
+  and `--hero-action` (layout).
+- Chip side padding 18 → 16. 20 pushed "Dry, Combination, Oily" onto two
+  lines at 375, and 18 is not a step.
+- Onto the scale, rounded up because the spacing is meant to feel generous:
+  chat bubble block padding 14 → 16, small button
+  side padding 22 → 24, and nine hand-typed 18px paddings → 20.
+- Steps removed: 2 → 4 (title-to-meta gaps), 40 → 48 (list and analysis
+  padding, the skin-profile summary's gap, a title-less hub's top, the
+  sheet's height cap, the hub's bottom reservation), 64 → 48 (the desktop
+  shell's top padding).
+- The current nav item's padding is 16 on the glyph's side and 20 on the
+  word's (was 18 / 20): the glyph's box has its own blank edge, and 20 / 20
+  put the ink 1.2px right of centre.
+
+## Ingredient lists are checked, and every product states a size (22 Dec 2026)
+
+Open Beauty Facts is crowdsourced and carries foods. A saved product showed
+"milk cream, cream, sugar, banana, bacteria" as its ingredients, because the
+only test was "three or more names".
+- **Search offers a product only when its list names something only a cosmetic
+  contains** (`namesCosmetic` in `lib/ingredientList.ts`). It reads the raw
+  text, so bullets, semicolons and Portuguese labels pass. "One name the
+  glossary knows" was rejected as the test: it dropped real cosmetics with
+  bullet separators and kept chocolate, through "Cocoa Butter".
+- **A food list already saved is hidden, not deleted.** `ingredientsOf` is the
+  one reader: the card says `Not set` and analysis counts the product as
+  having no list. It needs a food name AND no cosmetic one, so an unusual
+  cosmetic list is never hidden for being unusual.
+- **Lists read in normal case** (`normalCase`): `AQUA/WATER, PEG-100 STEARATE`
+  shows as `Aqua/Water, PEG-100 Stearate`. Display only; the stored text is
+  the label's.
+- **Search drops entries that state no size**, after trying the product's
+  name for one. About 3 in 10 usable entries state none. A size is never
+  guessed: NIVEA Creme alone is sold from 30 to 400 ml.
+
+## Four radius steps and full (29 Dec 2026)
+
+Radius went from 12 tokens to 5: `sm` 8, `md` 16, `lg` 24, `xl` 32, `full`.
+`md`, `lg` were 12 and 16 before, so an older note's `radius/lg` is today's
+`md` and its `radius/2xl` is `lg`.
+- **One rule: a box inside a box takes a smaller step.** Cards of the same
+  material used both 24 and 28; all are 24. On the check results, the score
+  cards, "What to do next" tiles and the emphasis box sit inside a 24 card, so
+  they are 16. The read-only face diagram was 32 inside a 28 card and is 16
+  (`data-nested`); on step 1 it stands alone and stays 32.
+- Sheet corners 36 / 44 → 32 all round. The 44 followed the phone's own
+  corner; one value was preferred over two single-use tokens.
+- Chat bubble 30 → 32, chat panel 36 → 32, product thumbnail 12 → 8, search
+  result row and the product row's focus outline 12 → 16.
+- The bubble's 1px tail is `--bubble-tail` in the component: a detail of one
+  shape, not a step.
+- The checkbox stays 6: at 8 on a 22 box it starts to read as a radio.
+- The gallery photo's frame is `--space-sm` (8): it was 2 + 4, and the spacing
+  merge had turned that sum into 4 + 4. 32 − 8 puts the photo on 24.
+
+## The styleguide is a presentation (29 Dec 2026)
+
+`/styleguide` listed every token, raw ramps included, with components beside
+them. It now reads in order: three principles, 14 named colours, type, space
+and corners, then Button, Chip and Sheet with every state, when to use them,
+when not to, and accessibility; then the rest of the kit, measured contrast,
+the touch limits, and six decisions with what each one cost.
+- **States are drawn by the components' own CSS.** `forceStates.ts` copies each
+  `:hover`, `:active` and `:focus-visible` rule to a `data-force` twin, so a
+  specimen cannot drift from the control. A chip shows no pressed state because
+  it has none.
+- **"One indigo means this one" was no longer true.** Answer chips are teal.
+  The principle is now one colour, one job: indigo acts, teal answers, red is a
+  symptom.
+- **The sheet's `Done` was 19.6 tall.** It has the 44 `.tap-target` now; it
+  looks the same.
+- White on the main button is 7.1:1 at the light end. The 5.65 written in two
+  places was wrong.
+
+## The accessibility gaps are closed (29 Dec 2026)
+
+- **Contrast.** The routine card's title read 3.5:1 because its teal was drawn
+  at 80%. It is at full strength now, the same material as the Progress card;
+  95% still failed at 1440. On a past check-in, the product tag drops its own
+  blue for the neutral `Tag`, and the change tag's text is
+  `--color-text-symptom-soft`.
+- **Touch areas grow without the control growing.** `.tap-target` on `Edit
+  note`, the date picker's arrows, `Clear` and `Today`, the analysis's link and
+  the product accordion's header. A face region has its own `.hit` layer, 44
+  or the distance to the next pill (`14cqw`), so two never overlap.
+- **Days stay at 40, not 44.** Seven columns do not fit a phone at 44. The date
+  picker is 320 wide on a phone too, centred on its field, or its days would
+  be 35.
+
+## Fields show the same focus ring as everything else (29 Dec 2026)
+
+The text and search fields drew their focus ring at 30%, about 1.6:1 against
+the field, chosen earlier as softer. A focus ring needs 3:1, and the styleguide
+says every control has one, so it is full strength now.
+
+## Radio groups move with the arrow keys (29 Dec 2026)
+
+Single-choice chips and rows had the `radio` role but five Tab stops and no
+arrow keys. `RadioGroup` owns both: one Tab stop, on the chosen answer or the
+first, and arrows that move and pick, as native radios do.

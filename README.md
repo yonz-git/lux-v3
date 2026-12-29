@@ -1,19 +1,40 @@
-# LUX — web prototype
+# LUX
 
-An AI-guided skincare **investigation** app. This repo is the code prototype of a
-design system that lives in Figma.
+An AI-guided skincare **investigation** app. It helps someone whose skin has
+reacted work out which of the products they already use to pause first.
 
-> This is not a medical diagnosis tool.
+> LUX is not a medical tool and does not diagnose. For anything persistent, see
+> a dermatologist.
 
 **Live:** https://iamlux.vercel.app
 
-## Status
+## What it does
 
-| | |
+1. **Investigate.** Five steps: where it shows up, skin type, known conditions,
+   when it started, and the products in use.
+2. **Analyse.** It compares what has been used without trouble with what is new,
+   and names possible contributors, with the evidence for and against. Its
+   confidence is a word, never a percentage.
+3. **Follow up.** Pause one product, check in daily, and watch the trend.
+
+It also checks whether a set of products suits a skin profile.
+
+The analysis is rule-based: the same answers always give the same result. It is
+a working prototype. Answers are saved in the browser, and there is no account.
+
+## The design system
+
+The system lives in code. There is no separate design file to keep in step.
+
+| Where | What |
 | --- | --- |
-| Implemented | `00 — Welcome` (mobile + desktop) |
-| Design source | Figma `wIftBhzkn8E4wjZwgdH71n`, page `06. Screen Designs` (`453:2252`) |
-| Designed, not yet built | `01 Start investigation`, `02a Skin type`, `02b Skin tendencies`, `02c Known conditions`, `03a Observable symptoms`, `03b Location`, `03b Selfie capture`, `03c Timing` — each at both breakpoints |
+| [`/styleguide`](app/styleguide) | Start here: principles, colours, type, component guidance, accessibility, decisions |
+| [`app/tokens.css`](app/tokens.css) | Every shared value, declared once |
+| [`app/globals.css`](app/globals.css) | The twelve text styles, motion and shared rules |
+| [`components/ui`](components/ui) | The components |
+| [`docs/design.md`](docs/design.md) | The written spec |
+| [`docs/decisions.md`](docs/decisions.md) | What was decided, and why |
+| [`AGENTS.md`](AGENTS.md) | The rules anyone changing the code follows, people and AI agents |
 
 ## Run it
 
@@ -25,51 +46,27 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:3000. Check it at **440px** and at **1440px** — those
-are the two widths the designs are drawn at.
+Then open http://localhost:3000, and http://localhost:3000/styleguide for the
+design system. It is built with Next.js, React and CSS Modules.
 
-## How this is put together
+## Check it
 
+| Command | Checks |
+| --- | --- |
+| `npm run typecheck` | types |
+| `npm test` | the product library and the ingredient lists |
+| `npm run spacing` | nothing clips when a reader widens their text spacing |
+| `npm run contrast` | text contrast on rendered pixels |
+| `npm run vocab` | copy never makes a medical claim |
+
+`spacing` and `contrast` measure the running app in Chrome. Start Chrome with
+`--headless=new --remote-debugging-port=9222`, then point the check at the app:
+
+```bash
+BASE=http://localhost:3000 npm run contrast
 ```
-app/
-  tokens.css     every Figma variable as a CSS custom property (generated)
-  globals.css    reset, the type ramp as .t-* classes, the screen shell
-  layout.tsx     Figtree (Light/Regular/Medium only), metadata
-  page.tsx       renders 00 — Welcome
-components/
-  Orb.tsx        the AI avatar, exported verbatim from Figma — do not redraw
-  icons.tsx      nav icons, exported from Figma, filled with currentColor
-  Button.tsx     Figma component set 37:23 (Primary only, so far)
-  ChatBubble.tsx Figma Spec/Chat Bubble 47:12 — carries the 1px tail corner
-  BottomNav.tsx  Figma Bottom-Nav-Bar 410:258 — fixed, 24px from the bottom
-  Welcome.tsx    the screen
-```
 
-`tokens.css` mirrors the nine Figma variable collections: primitives, semantic
-colour, spacing, radius, layout, typography, size, elevation and motion. Each
-custom property name is the variable's own WEB code syntax, so a token in Figma
-and a custom property here are the same thing.
+## Who made it
 
-**Read [AGENTS.md](./AGENTS.md) before changing anything visual.** It carries the
-rules that keep the code and the Figma file honest — the ones that are easy to
-break silently.
-
-## Deliberately not done yet
-
-- **Dark mode.** Figma defines a Dark mode for the colour collection but it has
-  never been visually reviewed, so it is not emitted. `tokens.css` is Light only.
-- **Routing.** "Start investigating" and the three nav items are buttons with no
-  destination, because the screens they point to do not exist yet. They become
-  `next/link` as each lands, with `aria-current="page"` on the active nav item.
-- **Token export automation.** `tokens.css` was generated from the Figma
-  variables by hand this once. It should become a script so the two cannot drift.
-
-## Two values worth confirming against Figma
-
-- `.t-overline` uses `letter-spacing: var(--tracking-wide)` (0.71px). The Figma
-  text style's tracking was not captured in the export, so this was inferred from
-  how the style renders.
-- The canvas gradient is expressed as a CSS angle per breakpoint (165deg mobile,
-  136deg desktop). Figma positions gradients with handles, which are aspect-ratio
-  dependent; a browser viewport is not a fixed frame, so the angle is set per
-  breakpoint rather than derived.
+Yeon Ji Lee: product decisions, design, design system and review. The code is
+written with Claude Code, under the rules in `AGENTS.md`.

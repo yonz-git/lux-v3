@@ -1,11 +1,11 @@
 /* The PRODUCTS list primitives.
 
    row    76 tall (94 when the name wraps to two lines), padding 14/18, gap 12,
-          radius/lg, surface/frost-light + the frosted-row inner shadow.
+          radius/md, surface/frost-light + the frosted-row inner shadow.
           Identical at both breakpoints — only the column it sits in gets
           wider.
    add    52 tall, padding 15/0, gap 8, centred, same surface.
-   empty  padding 32/0, gap 16, radius/2xl, centred.
+   empty  padding 32/0, gap 16, radius/lg, centred.
 
    A frosted surface without its inner shadow reads flat — that is the single
    easiest thing to forget on a new screen. */
@@ -19,31 +19,18 @@
      floor for a one-line row and it still grows to the comp's 94 when the
      name wraps to two lines. */
   min-height: 76px;
-  /* ⚠️ 10% MORE, asked for directly 15 Sep 2026 ("make it breathe more"):
-     15.4 / 19.8, so a one-line row now measures ~79 over the 48 thumb */
-  padding: calc(14px * 1.1) calc(18px * 1.1);
+  padding: var(--space-lg) var(--space-xl);
   text-align: left;
 
-  /* lux-v3: the 30% panel at 24 (app/vidgen.css), as the PRODUCTS hub's
+  /* lux-v3: the 30% panel at 24 (app/globals.css), as the PRODUCTS hub's
      groups and the score cards. The v2 two-layer mint is in `git log -p`. */
-  border-radius: var(--radius-2xl); /* 24 */
-  border: var(--border-width-hairline) solid var(--color-border-panel);
-  background: var(--color-panel);
-  box-shadow: inset 0 1px 0 var(--color-rim-panel);
+  border-radius: var(--radius-lg);
+  background: var(--color-panel-data);
+  box-shadow: var(--shadow-frosted-row);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
 
-/* ---- the expandable row -------------------------------------------------
-   ⚠️ NOT IN FIGMA — see ProductList.tsx. Closed, it is the row above and
-   measures the same 76: the padding is unchanged and the head's own floor is
-   the thumb's 48. Open, it becomes a column and grows a panel, exactly as the
-   PRODUCTS hub's accordion card does — same 16 between the head, the hairline
-   and the details.
-
-   `--collapse-gap` hands that 16 to the panel's `Collapse`, so the gap opens
-   with the panel instead of appearing a frame before it — see "Dropdowns" in
-   globals.css. */
 .row[data-expandable] {
   flex-direction: column;
   align-items: stretch;
@@ -107,7 +94,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2xs);
+  gap: var(--space-xs);
 }
 
 .name {
@@ -115,7 +102,7 @@
 }
 
 .meta {
-  color: var(--color-text-muted);
+  color: var(--color-text-primary);
 }
 
 /* --- add-product / add-more ------------------------------------------------ */
@@ -150,30 +137,26 @@
   gap: var(--space-lg);
   padding: var(--space-3xl) 0;
 
-  border-radius: var(--radius-2xl);
-  border: var(--border-width-hairline) solid var(--color-border-panel);
-  background: var(--color-panel);
-  box-shadow: inset 0 1px 0 var(--color-rim-panel);
+  border-radius: var(--radius-lg);
+  background: var(--color-panel-data);
+  box-shadow: var(--shadow-frosted-row);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
 
-/* ⚠️ NOT IN FIGMA — the box as an empty category group opens it, inside that
-   group's own surface on the PRODUCTS hub. Same recipe the compact product
-   card takes there: 12 radius (8, concentric with the group, until 13 Sep
-   2026), opaque rather than frosted-on-frosted, and 20 of air rather than
-   32, because the box is now a panel in a box rather than the whole screen's
-   answer. See ProductAccordionCard.module.css. */
 .empty.emptyCompact {
-  padding: var(--space-xl) 0; /* 20 */
-  border-radius: var(--radius-md); /* 12 */
-  background: var(--color-bg-surface-frost);
+  gap: var(--space-sm); /* 8 */
+  padding: var(--space-5xl) 0; /* 48 */
+  border-radius: var(--radius-md);
+  border-color: transparent;
+  background: none;
+  box-shadow: var(--shadow-frosted-row);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
 
 .emptyLabel {
-  color: var(--color-text-muted);
+  color: var(--color-text-primary);
   text-align: center;
 }
 

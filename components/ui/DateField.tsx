@@ -19,23 +19,7 @@ import {
   toIso,
 } from "@/lib/date";
 
-/**
- * A date field with a LUX-styled calendar.
- *
- * ⚠️ WHY THIS IS NOT `<input type="date">`. The native control's popup is drawn
- * by the browser and cannot be styled at all — no token, class or pseudo-element
- * reaches inside it. It rendered as a stock white Chrome calendar with a blue
- * selected day in the middle of the LUX flow. The only way to make the calendar
- * look like the product is to own it.
- *
- * The trigger matches Figma's `date-field` (52 tall, frost-light + border/subtle
- * + radius/lg + the frosted-row inner shadow, value in Body 2, chevron-down on
- * the right). The design system has NO calendar component — this is composed
- * from tokens and belongs in Figma eventually.
- *
- * Keyboard: arrows move by day/week, PageUp/PageDown by month, Home/End to the
- * ends of the week, Enter/Space selects, Escape closes and returns focus.
- */
+/** A date field with a LUX-styled calendar. */
 export function DateField({
   value,
   onChange,
@@ -175,7 +159,7 @@ export function DateField({
           <div className={styles.header}>
             <button
               type="button"
-              className={styles.navBtn}
+              className={`${styles.navBtn} tap-target`}
               aria-label="Previous month"
               onClick={() => setView((v) => addMonths(v, -1))}
             >
@@ -186,7 +170,7 @@ export function DateField({
             </span>
             <button
               type="button"
-              className={styles.navBtn}
+              className={`${styles.navBtn} tap-target`}
               aria-label="Next month"
               onClick={() => setView((v) => addMonths(v, 1))}
             >
@@ -243,7 +227,7 @@ export function DateField({
           <div className={styles.actions}>
             <button
               type="button"
-              className={`${styles.action} t-label`}
+              className={`${styles.action} tap-target t-body3`}
               onClick={() => {
                 onChange(undefined);
                 setOpen(false);
@@ -254,7 +238,7 @@ export function DateField({
             </button>
             <button
               type="button"
-              className={`${styles.action} t-label`}
+              className={`${styles.action} tap-target t-body3`}
               onClick={() => pick(today)}
             >
               Today
